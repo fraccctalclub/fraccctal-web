@@ -19,7 +19,7 @@ const { procesarBaja, esSuscripcionDeSocia } = require("./lib/baja-core");
 const { avisoInterno } = require("./lib/notify-internal");
 
 const WHATSAPP_LINK = "https://whatsapp.com/channel/0029Vb7tjMwGufIxndnWvc2J";
-const DFOS_LINK = "https://app.dfos.com/j/9crkn9827dc9kzzc22z9ha";
+const DFOS_LINK = "https://fraccctal.dfos.com";
 const NOTIFICACION_EMAIL = "fraccctal.contact@gmail.com";
 
 // Carta de bienvenida de las fundadoras. El saludo con el nombre se arma aparte

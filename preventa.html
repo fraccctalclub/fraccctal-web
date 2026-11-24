@@ -60,6 +60,17 @@
         <p style="margin:8px 0 0"><a href="#" id="portal-link">Gestionar mi membresía</a> · <a href="#" id="baja-link">Darme de baja</a></p>
         <p id="portal-mensaje" class="form-message form-message--error" style="display:none"></p>
       </div>
+      <!-- Acceso a la comunidad. El enlace de DFOS es el mismo que llega en los correos
+           (stripe-webhook.js, DFOS_LINK): si cambia, cambiarlo en los dos sitios. -->
+      <div id="tu-comunidad" style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-bottom:48px">
+        <p class="eyebrow" style="margin-bottom:12px">Tu comunidad</p>
+        <p style="margin:0 0 20px">DFOS es donde nos encontramos entre encuentro y encuentro: conversaciones, novedades del club y la gente con la que compartes los talleres. Si todavía no has entrado, toma dos minutos.</p>
+        <p style="margin:0; display:flex; gap:12px; flex-wrap:wrap">
+          <a href="https://fraccctal.dfos.com" class="btn btn--primary" target="_blank" rel="noopener">Entrar al DFOS</a>
+          <a href="https://whatsapp.com/channel/0029Vb7tjMwGufIxndnWvc2J" class="btn btn--ghost" target="_blank" rel="noopener">Canal de WhatsApp</a>
+        </p>
+      </div>
+
       <div class="events" id="founder-events"></div>
 
       <div id="tu-membresia" style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-top:48px">
