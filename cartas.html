@@ -41,7 +41,6 @@
       <li><a href="membresia.html">Membresía</a></li>
       <li><a href="preventa.html">Para socixs</a></li>
       <li><a href="cartas.html" aria-current="page">Cartas</a></li>
-      <li><a href="index.html#newsletter">Newsletter</a></li>
       <li><a href="https://instagram.com/fraccctal" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
   </div>
@@ -52,8 +51,19 @@
     <p class="hero__lockup">Bitácora del club</p>
     <h1>Cartas de Fraccctal</h1>
     <p class="lede" style="margin-left:auto;margin-right:auto">Reflexiones que invitan a cuestionar las narrativas que nos constituyen, explorando la tensión entre experiencia, pensamiento, individuo y estructura sin simplificar la incertidumbre. Publicadas primero en Substack, y acá para siempre.</p>
-    <div class="hero__actions">
-      <a class="btn btn--ghost" href="https://fraccctal.substack.com" target="_blank" rel="noopener">Suscribirme en Substack</a>
+    <div style="margin-top:28px">
+      <form class="suscripcion" action="https://fraccctal.substack.com/api/v1/free?nojs=true" method="post" target="_blank" data-suscripcion>
+        <div class="suscripcion__fila">
+          <label class="visually-hidden" for="cartas-email">Tu email</label>
+          <input type="email" id="cartas-email" name="email" placeholder="tu@email.com" required autocomplete="email">
+          <button type="submit" class="btn btn--primary">Suscribirme</button>
+        </div>
+        <div class="suscripcion__consent">
+          <input type="checkbox" id="cartas-consent" required>
+          <label for="cartas-consent">Quiero recibir las cartas de Fraccctal por email y acepto la <a href="/privacidad.html">política de privacidad</a>. La suscripción se gestiona en Substack y puedes darte de baja cuando quieras.</label>
+        </div>
+        <p class="suscripcion__aviso" role="status"></p>
+      </form>
     </div>
   </div>
 </header>
@@ -91,5 +101,15 @@
 <script src="js/main.js"></script>
 <script src="js/cartas.js"></script>
 <script>renderCartasList("cartas-grid");</script>
+<script>
+  // Suscripción a las cartas: el formulario envía el email a Substack en otra
+  // pestaña (allí se confirma). Aquí solo se avisa y se mide (si hay cookies aceptadas).
+  document.querySelectorAll("form[data-suscripcion]").forEach(function (f) {
+    f.addEventListener("submit", function () {
+      f.querySelector(".suscripcion__aviso").textContent = "Listo: se ha abierto Substack en otra pestaña para terminar la suscripción.";
+      if (typeof fraccctalTrack === "function") fraccctalTrack("Lead", { content_name: "Cartas (newsletter)" });
+    });
+  });
+</script>
 </body>
 </html>

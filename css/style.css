@@ -570,6 +570,26 @@ section { padding: 96px 0; }
   min-width: 240px;
 }
 
+/* Suscripción a las cartas (Substack): email + consentimiento. En cartas.html y en la home. */
+.suscripcion { max-width: 520px; margin: 0 auto; text-align: left; }
+.suscripcion__fila { display: flex; gap: 10px; flex-wrap: wrap; }
+.suscripcion__fila input[type="email"] {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  flex: 1;
+  min-width: 200px;
+}
+.suscripcion__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.45; }
+.suscripcion__consent input { margin-top: 3px; flex-shrink: 0; }
+.suscripcion__aviso { margin: 12px 0 0; font-size: 0.9rem; }
+.suscripcion__aviso:empty { display: none; }
+@media (max-width: 480px) { .suscripcion__fila .btn { width: 100%; justify-content: center; } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* ---------- Formularios inline (fundadora, login preventa) ---------- */
 
 .form-inline {
