@@ -23,6 +23,7 @@ const PAGINAS = [
   { url: "/membresia.html", file: "membresia.html", priority: "0.8" },
   { url: "/quienes-somos.html", file: "quienes-somos.html", priority: "0.7" },
   { url: "/cartas.html", file: "cartas.html", priority: "0.6" },
+  { url: "/proponer-taller.html", file: "proponer-taller.html", priority: "0.5" },
 ];
 
 // Cada ficha de encuentro vive en un archivo distinto del que sale su URL
