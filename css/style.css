@@ -652,6 +652,7 @@ section { padding: 96px 0; }
 .form-full input[type="text"],
 .form-full input[type="email"],
 .form-full input[type="tel"],
+.form-full input[type="url"],
 .form-full input[type="number"],
 .form-full textarea {
   width: 100%;
@@ -690,6 +691,48 @@ section { padding: 96px 0; }
   font-size: 0.85rem;
   color: var(--ink-soft);
   margin-bottom: 16px;
+}
+
+.form-full fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 36px;
+}
+
+.form-full legend {
+  font-family: var(--serif, "Newsreader", serif);
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+  padding: 0;
+}
+
+.form-full .field-hint {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: -2px 0 8px;
+}
+
+.form-full .field-label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.form-full .check-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+
+.form-full .check-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 0.92rem;
+  margin: 0;
 }
 
 /* ---------- Tablas (páginas legales) ---------- */
