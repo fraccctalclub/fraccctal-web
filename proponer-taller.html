@@ -81,8 +81,17 @@
           </div>
         </div>
         <div class="field">
-          <label for="p-ciudad">Ciudad (opcional)</label>
-          <input type="text" id="p-ciudad" name="ciudad">
+          <label for="p-ciudad">Ciudad donde vives</label>
+          <input type="text" id="p-ciudad" name="ciudad" required>
+        </div>
+        <div class="field">
+          <span class="field-label" id="p-desplaza-label">¿Puedes desplazarte a Madrid para dar el taller?</span>
+          <div class="check-group" role="radiogroup" aria-labelledby="p-desplaza-label">
+            <label><input type="radio" name="se_desplaza" value="Sí" id="p-desplaza" required> Sí</label>
+            <label><input type="radio" name="se_desplaza" value="No"> No</label>
+            <label><input type="radio" name="se_desplaza" value="Depende"> Depende</label>
+          </div>
+          <p class="field-hint" style="margin-top:8px">Si vives en Madrid, marca «Sí». Si depende de algo, cuéntanoslo al final, en «Algo más».</p>
         </div>
         <div class="field">
           <label for="p-instagram">Instagram</label>
@@ -280,10 +289,12 @@
       const invalido = Array.from(form.querySelectorAll("[required]")).find((el) => !el.checkValidity());
       if (invalido) {
         invalido.focus();
-        const etiqueta = form.querySelector(`label[for="${invalido.id}"]`);
+        const etiqueta = invalido.type === "radio"
+          ? document.getElementById("p-desplaza-label")
+          : form.querySelector(`label[for="${invalido.id}"]`);
         aviso(invalido.type === "checkbox"
           ? "Para enviar la propuesta tienes que aceptar la política de privacidad."
-          : `Falta completar: ${etiqueta ? etiqueta.textContent.replace(/\s*\(opcional\)/, "") : "un campo obligatorio"}.`, true);
+          : `Falta completar: ${etiqueta ? etiqueta.textContent.replace(/\s*\(opcional\)/, "") : "un campo obligatorio"}`, true);
         return;
       }
 
