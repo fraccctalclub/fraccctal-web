@@ -36,7 +36,7 @@
   <div class="wrap">
     <p class="hero__lockup">Solo para socixs</p>
     <h1>Tu espacio de socixs</h1>
-    <p class="lede" style="margin-left:auto;margin-right:auto">Reserva tu lugar en los talleres antes que nadie y gestiona tu membresía.</p>
+    <p class="lede" id="hero-lede" style="margin-left:auto;margin-right:auto">Reserva tu lugar en los talleres antes que nadie y gestiona tu membresía.</p>
   </div>
 </header>
 
@@ -54,7 +54,7 @@
 
       <div id="hazte-miembrx" style="max-width:520px; margin:48px auto 0; background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px">
         <p class="eyebrow" style="margin-bottom:8px">¿Todavía no eres miembrx?</p>
-        <p style="margin:0 0 18px">Las socixs entran antes a la preventa de cada taller y forman parte de la comunidad. La membresía está abierta<span id="hazte-miembrx-precio">: 22 €/mes</span>.</p>
+        <p style="margin:0 0 18px"><span id="hazte-miembrx-ventaja">Las socixs entran antes a la preventa de cada taller y forman parte de la comunidad.</span> La membresía está abierta<span id="hazte-miembrx-precio">: 22 €/mes</span>.</p>
         <a class="btn btn--primary" href="membresia.html">Hazte miembrx</a>
       </div>
     </div>
@@ -171,6 +171,13 @@
     consentScript.onload = consentScript.onerror = resolve;
     document.head.appendChild(consentScript);
   });
+
+  // Desde enero de 2027 los talleres y encuentros son solo para la comunidad:
+  // ya no hay "preventa", así que cambian el texto de arriba y el del recuadro.
+  if (Date.now() >= Date.parse("2027-01-01T00:00:00+01:00")) {
+    document.getElementById("hero-lede").textContent = "Reserva tu lugar en los talleres y encuentros, accede a la comunidad online y gestiona tu membresía.";
+    document.getElementById("hazte-miembrx-ventaja").textContent = "Las socixs reservan su lugar en los talleres y encuentros y acceden a la comunidad online.";
+  }
 
   // Mientras dure el periodo gratis, el recuadro "¿Todavía no eres miembrx?" lo dice.
   if (Date.now() < Date.parse("2027-01-03T00:00:00+01:00")) {
