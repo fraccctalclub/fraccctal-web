@@ -51,6 +51,12 @@
         <button type="submit" class="btn btn--primary" id="login-submit">Enviarme el link</button>
       </form>
       <p id="login-mensaje" class="form-message" style="display:none"></p>
+
+      <div id="hazte-miembrx" style="max-width:520px; margin:48px auto 0; background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px">
+        <p class="eyebrow" style="margin-bottom:8px">¿Todavía no eres miembrx?</p>
+        <p style="margin:0 0 18px">Las socixs entran antes a la preventa de cada taller y forman parte de la comunidad. La membresía está abierta<span id="hazte-miembrx-precio">: 22 €/mes</span>.</p>
+        <a class="btn btn--primary" href="membresia.html">Hazte miembrx</a>
+      </div>
     </div>
 
     <div id="founder-content" style="display:none">
@@ -166,6 +172,11 @@
     document.head.appendChild(consentScript);
   });
 
+  // Mientras dure el periodo gratis, el recuadro "¿Todavía no eres miembrx?" lo dice.
+  if (Date.now() < Date.parse("2027-01-03T00:00:00+01:00")) {
+    document.getElementById("hazte-miembrx-precio").textContent = ": gratis hasta el 3 de enero de 2027 y, desde entonces, 22 €/mes";
+  }
+
   async function render() {
     loadingMensaje.style.display = "none";
     noMembershipMensaje.style.display = "none";
@@ -232,7 +243,7 @@
     mensaje.style.display = "block";
     if (error?.message === "no_es_socia") {
       mensaje.className = "form-message form-message--error";
-      mensaje.textContent = "No encontramos ninguna membresía activa con ese email. Si ya pagaste, escríbenos a fraccctal.contact@gmail.com.";
+      mensaje.innerHTML = 'No encontramos ninguna membresía activa con ese email. Si ya pagaste, escríbenos a fraccctal.contact@gmail.com. Si todavía no eres miembrx, puedes <a href="membresia.html">hacerte miembrx aquí</a>.';
     } else if (error) {
       mensaje.className = "form-message form-message--error";
       mensaje.textContent = "No pudimos enviar el enlace. Inténtalo de nuevo.";
