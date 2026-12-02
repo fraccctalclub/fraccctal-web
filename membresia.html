@@ -300,7 +300,7 @@
         <label for="m-codigo">Acepto cumplir el <a href="codigo-conducta.html" target="_blank">código de conducta</a> de Fraccctal.</label>
       </div>
 
-      <p class="submit-note">Gratis hasta el 3 de enero de 2027. Después se cobran 22€/mes. Puedes darte de baja cuando quieras.</p>
+      <p class="submit-note" id="miembro-submit-note">Gratis hasta el 3 de enero de 2027. Después se cobran 22€/mes. Puedes darte de baja cuando quieras.</p>
 
       <button type="submit" class="btn btn--primary" id="miembro-submit" style="width:100%">Iniciar membresía</button>
     </form>
@@ -395,6 +395,19 @@
       memberBtn.style.display = "block";
       memberCard.style.cursor = "pointer";
       memberCard.addEventListener("click", showMemberForm);
+
+      // Desde el 3 de enero de 2027 ya no hay "gratis hasta el 3 de enero":
+      // cada alta tiene 20 días de prueba gratis (trial de Stripe en
+      // create-membership-session.js) y después 22 €/mes.
+      if (Date.now() >= Date.parse("2027-01-03T00:00:00+01:00")) {
+        document.getElementById("hero-lede").textContent = "La membresía es la forma de pertenecer a Fraccctal: acceso a los encuentros, a la comunidad y al club de lectura y el walking club. Tienes un período de prueba de 20 días gratis y, después, cuesta 22 €/mes.";
+        precioMiembro.className = "tier__price";
+        precioMiembro.innerHTML = "22€ <small>/ mes</small>";
+        document.getElementById("tier-member-notes").innerHTML =
+          '<p class="tier__price-note"><strong>20 días de prueba gratis:</strong> no se cobra nada hasta que terminan.</p>' +
+          '<p class="tier__price-note">Después, 22 €/mes. Baja cuando quieras.</p>';
+        document.getElementById("miembro-submit-note").textContent = "Tienes 20 días de prueba gratis. Después se cobran 22 €/mes. Puedes darte de baja cuando quieras.";
+      }
     }
 
     const CUPO_CIERRA = new Date("2027-01-01T00:00:00+01:00");
