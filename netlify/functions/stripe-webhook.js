@@ -15,6 +15,7 @@
 
 const crypto = require("crypto");
 const { sendEmail } = require("./lib/send-email");
+const { hayPruebaDe20Dias } = require("./lib/periodo-prueba");
 const { procesarBaja, esSuscripcionDeSocia } = require("./lib/baja-core");
 const { avisoInterno } = require("./lib/notify-internal");
 
@@ -47,7 +48,9 @@ const CARTA_FUNDADORAS = `
 
 // Carta de bienvenida para la membresía general (no fundadora). Misma
 // estructura que la de fundadoras; el saludo lo arma sendWelcomeEmail.
-const CARTA_MIEMBROS = `
+function cartaMiembros() {
+  const prueba = hayPruebaDe20Dias();
+  return `
   <p>Bienvenida a Fraccctal. Somos Irina y Nat, y estamos felices de que estés aquí: acabas de convertirte en miembro del club, y para nosotras eso significa muchísimo.</p>
   <p>Para que ya estés dentro de todo, te pedimos dos cosas que te llevan un minuto:</p>
   <p><strong><a href="${DFOS_LINK}">Crea tu cuenta en el DFOS</a></strong>, nuestro espacio de comunidad online. Ahí también podrás comunicarte con el resto de miembros de la comunidad: hay distintos canales de conversación según el tema.</p>
@@ -55,17 +58,22 @@ const CARTA_MIEMBROS = `
   <p>Y ahora sí, te contamos un poco más.</p>
   <p>Hasta hace nada Fraccctal éramos dos personas hablando de lo que echábamos en falta en Madrid: un sitio al que ir sin tener que llegar con respuestas. Sin gurú, sin promesas de transformación, sin networking disfrazado de otra cosa. Lo que hay hoy: los encuentros, la gente, esta lista; existe porque unas cuantas dijeron que sí cuando todavía no había nada que enseñar, y ahora tú también has dicho que sí.</p>
   <p>Ser miembro significa esto.</p>
-  <p>Lo primero: hasta el 3 de enero de 2027 no pagas nada, y desde entonces tu cuota es de 22 € al mes. Te lo contamos ahora, con antelación, porque no queremos que en enero te llegue ninguna sorpresa.</p>
-  <p>Lo segundo: tienes acceso a los encuentros y talleres de Fraccctal, y al club de lectura y al walking club. Desde enero los encuentros y talleres son solo para la comunidad: ya no los abrimos fuera de ella, y solo pueden acceder las personas miembros. Los talleres facilitados por profesionales se pagan aparte: la cuota te da acceso, y cada taller tiene su propia entrada.</p>
+  <p>${prueba
+    ? "Lo primero: tienes 20 días de prueba gratis, y cuando terminan tu cuota es de 22 € al mes. Te lo contamos desde el principio porque no queremos que te llegue ninguna sorpresa."
+    : "Lo primero: hasta el 3 de enero de 2027 no pagas nada, y desde entonces tu cuota es de 22 € al mes. Te lo contamos ahora, con antelación, porque no queremos que en enero te llegue ninguna sorpresa."}</p>
+  <p>Lo segundo: tienes acceso a los encuentros y talleres de Fraccctal, y al club de lectura y al walking club. ${prueba ? "Los encuentros y talleres son solo para la comunidad: no los abrimos fuera de ella" : "Desde enero los encuentros y talleres son solo para la comunidad: ya no los abrimos fuera de ella"}, y solo pueden acceder las personas miembros. Los talleres facilitados por profesionales se pagan aparte: la cuota te da acceso, y cada taller tiene su propia entrada.</p>
   <p>Lo tercero: en DFOS, nuestro espacio de encuentro online, la conversación sigue cada día entre encuentro y encuentro. Es la forma más fácil de conocer a la gente y de proponer lo que te apetezca.</p>
   <p>Lo cuarto: tienes un 15% de descuento en tu primera sesión con nuestra terapeuta de cabecera, Yaneli García Ríos (puedes reservar escribiendo a yaneli.psicoterapia@gmail.com), y descuentos con el resto de nuestra red de terapeutas y talleristas.</p>
   <p>Lo quinto: la próxima vez que nos veamos te vamos a dar tu regalo de bienvenida, un merch solo para ti, en agradecimiento a tu apoyo.</p>
   <p>Y te pedimos algo a cambio, porque esto lo estamos construyendo con vosotras y no para vosotras: que nos digas qué funciona y qué no. Después de cada encuentro te va a llegar una encuesta corta. Contéstala siempre: queremos escucharte, sobre todo en lo que creas que podemos mejorar. Y cuando algo te parezca lo bastante bueno, tráete a alguien.</p>
-  <p>Puedes darte de baja cuando quieras, tú misma y sin dar explicaciones, desde <a href="https://fraccctal.com/preventa.html">tu espacio de socixs</a> (entras con tu email y pulsas "Darme de baja"). Mientras estés en el periodo gratuito, la baja es inmediata y no se te cobra nada. A partir del 30 de diciembre, si te das de baja no podrás volver a darte de alta hasta pasados dos meses desde que termine tu membresía.</p>
+  <p>Puedes darte de baja cuando quieras, tú misma y sin dar explicaciones, desde <a href="https://fraccctal.com/preventa.html">tu espacio de socixs</a> (entras con tu email y pulsas "Darme de baja"). ${prueba
+    ? "Mientras estés en los 20 días de prueba, la baja es inmediata y no se te cobra nada. Si te das de baja, no podrás volver a darte de alta hasta pasados dos meses desde que termine tu membresía."
+    : "Mientras estés en el periodo gratuito, la baja es inmediata y no se te cobra nada. A partir del 30 de diciembre, si te das de baja no podrás volver a darte de alta hasta pasados dos meses desde que termine tu membresía."}</p>
   <p>Gracias por confiar en nosotras. Si tienes cualquier duda, o simplemente quieres decirnos hola, responde a este correo: nos llega directamente a Irina y a Nat.</p>
   <p>Nos vemos pronto, en persona.</p>
   <p>Con cariño,<br>Irina y Nat<br>Fraccctal · club, comunidad, cambio</p>
 `;
+}
 
 // Contenido específico de cada encuentro para el email de confirmación de
 // entrada (handleEventTicket, más abajo). Al publicar un encuentro nuevo,
@@ -186,7 +194,7 @@ async function sendWelcomeEmail(email, application, RESEND_API_KEY, tier) {
   const nombre = application?.nombre || "";
   const saludo = nombre ? `Hola, ${nombre}:` : "Hola:";
   const esFundadora = tier !== "member";
-  const carta = esFundadora ? CARTA_FUNDADORAS : CARTA_MIEMBROS;
+  const carta = esFundadora ? CARTA_FUNDADORAS : cartaMiembros();
 
   const html = `
     <p>${saludo}</p>
@@ -206,7 +214,9 @@ async function sendInternalNotification(email, application, RESEND_API_KEY, tier
 
   const a = application || {};
   const etiqueta = tier === "member" ? "Nueva miembro" : "Nueva fundadora";
-  const categoria = tier === "member" ? "Miembro (22 €/mes desde el 3 de enero de 2027)" : "Fundadora (11 €/mes desde el 3 de enero de 2027)";
+  const categoria = tier === "member"
+    ? (hayPruebaDe20Dias() ? "Miembro (20 días de prueba, después 22 €/mes)" : "Miembro (22 €/mes desde el 3 de enero de 2027)")
+    : "Fundadora (11 €/mes desde el 3 de enero de 2027)";
   const html = `
     <p>${etiqueta}: <strong>${a.nombre || ""} ${a.apellido || ""}</strong></p>
     <ul>
@@ -361,7 +371,9 @@ async function handleEventTicket(session, email, { SUPABASE_URL, SUPABASE_SERVIC
   // Si ya se hizo fundadorx en esta misma compra, no le repetimos el pitch
   // de la membresía acá — ya le llega su propia carta de bienvenida.
   const esCombo = session.metadata?.tier === "event_founder" || session.metadata?.tier === "event_member";
-  const bloqueMembresia = esCombo
+  // Desde el 3 de enero de 2027 solo compran entrada las socixs: no se les
+  // ofrece la membresía que ya tienen.
+  const bloqueMembresia = esCombo || hayPruebaDe20Dias()
     ? ""
     : `
     <p><strong>¿Y si te haces socix?</strong></p>

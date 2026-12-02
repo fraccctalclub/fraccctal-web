@@ -9,6 +9,7 @@
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY
 
 const { sendEmail } = require("./send-email");
+const { hayPruebaDe20Dias } = require("./periodo-prueba");
 
 function reminderHtml(nombre) {
   const saludo = nombre ? `Hola, ${nombre}:` : "Hola:";
@@ -44,7 +45,9 @@ function reminderMembresiaGeneralHtml(nombre) {
   return `
     <p>${saludo}</p>
     <p>Vimos que empezaste a hacerte miembrx de Fraccctal, pero el pago no llegó a completarse. A veces pasa: se cierra la pestaña, o el banco pide una confirmación que no llega a abrirse.</p>
-    <p>No se cobra nada hasta el 3 de enero de 2027; desde entonces son 22 €/mes y puedes darte de baja cuando quieras. Incluye acceso a los encuentros, a la comunidad, al club de lectura y al walking club. A partir de enero, los encuentros son solo para la comunidad, y los talleres facilitados por profesionales se pagan aparte.</p>
+    <p>${hayPruebaDe20Dias()
+      ? "Tienes 20 días de prueba gratis; después son 22 €/mes y puedes darte de baja cuando quieras. Incluye acceso a los encuentros, a la comunidad, al club de lectura y al walking club. Los encuentros son solo para la comunidad, y los talleres facilitados por profesionales se pagan aparte."
+      : "No se cobra nada hasta el 3 de enero de 2027; desde entonces son 22 €/mes y puedes darte de baja cuando quieras. Incluye acceso a los encuentros, a la comunidad, al club de lectura y al walking club. A partir de enero, los encuentros son solo para la comunidad, y los talleres facilitados por profesionales se pagan aparte."}</p>
     <p>Si quieres retomarlo, puedes hacerlo aquí: <a href="https://fraccctal.com/membresia.html">https://fraccctal.com/membresia.html</a></p>
     <p>Si el banco te pide aprobar el pago, hazlo en su app, y si te da problemas, prueba desde Chrome o Safari, no desde el navegador de Instagram. Y si algo no funciona, responde a este correo y te ayudamos.</p>
     <p>Irina y Nat<br>Fraccctal</p>

@@ -11,6 +11,7 @@
 // RESEND_API_KEY
 
 const { sendEmail, NOTIFICACION_EMAIL } = require("./lib/send-email");
+const { hayPruebaDe20Dias } = require("./lib/periodo-prueba");
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FOUNDER_CAP = 20;
@@ -52,8 +53,10 @@ async function quedanPlazasFundadora(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) {
 }
 
 function emailHtml({ nombre, ev, plazasFundadora }) {
-  const oferta =
-    plazasFundadora === true
+  const prueba = hayPruebaDe20Dias();
+  const oferta = prueba
+    ? `<p>Puedes entrar a la membresía: tienes 20 días de prueba gratis y después cuesta 22 €/mes. Puedes darte de baja cuando quieras.</p>`
+    : plazasFundadora === true
       ? `<p>Ahora mismo todavía quedan plazas de fundadora: la membresía es gratis hasta el 31 de diciembre de 2026 y, desde el 3 de enero de 2027, cuesta 11 €/mes, precio de fundadora que no subirá más. No se cobra nada antes y puedes darte de baja cuando quieras.</p>`
       : plazasFundadora === false
       ? `<p>El cupo de fundadoras ya se completó, pero puedes entrar a la membresía general: es gratis hasta el 3 de enero de 2027 y después cuesta 22 €/mes. Puedes darte de baja cuando quieras.</p>`
@@ -63,7 +66,9 @@ function emailHtml({ nombre, ev, plazasFundadora }) {
     <p>Hola, ${escapeHtml(nombre)}:</p>
     <p>Gracias por apuntarte. Ya estás en la lista de espera de <strong>${ev.titulo}</strong> (${ev.fecha}).</p>
     <p>Las plazas se agotaron. Si se libera alguna, te escribimos a este mismo correo, por orden de llegada. No podemos prometerte que ocurra, pero te avisamos en cuanto pase.</p>
-    <p>Si quieres asegurarte un lugar en los próximos talleres, hay una forma: hacerte socia. Las socias entran antes a la preventa de cada taller, y a partir de enero los talleres serán solo para la comunidad: ya no los abriremos por fuera. La membresía da acceso; la entrada de cada taller facilitado por profesionales se paga aparte.</p>
+    <p>Si quieres asegurarte un lugar en los próximos talleres, hay una forma: hacerte socia. ${prueba
+      ? "Los talleres son solo para la comunidad: las socias reservan su lugar y ya no los abrimos por fuera."
+      : "Las socias entran antes a la preventa de cada taller, y a partir de enero los talleres serán solo para la comunidad: ya no los abriremos por fuera."} La membresía da acceso; la entrada de cada taller facilitado por profesionales se paga aparte.</p>
     ${oferta}
     <p>Puedes verla y apuntarte aquí: <a href="https://fraccctal.com/membresia.html">https://fraccctal.com/membresia.html</a></p>
     <p>Si prefieres no hacerlo, no pasa nada: tu lugar en la lista sigue igual.</p>
@@ -153,7 +158,7 @@ exports.handler = async (event) => {
   // Un fallo aquí tampoco es un error para la persona: ya está en la lista.
   if (nuevaEnLista && RESEND_API_KEY) {
     try {
-      const plazasFundadora = await quedanPlazasFundadora(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+      const plazasFundadora = hayPruebaDe20Dias() ? false : await quedanPlazasFundadora(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
       await sendEmail(RESEND_API_KEY, {
         kind: "lista_espera",
         to: email,
