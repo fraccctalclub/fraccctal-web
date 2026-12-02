@@ -54,7 +54,7 @@
 
       <div id="hazte-miembrx" style="max-width:520px; margin:48px auto 0; background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px">
         <p class="eyebrow" style="margin-bottom:8px">¿Todavía no eres miembrx?</p>
-        <p style="margin:0 0 18px"><span id="hazte-miembrx-ventaja">Las socixs entran antes a la preventa de cada taller y forman parte de la comunidad.</span> La membresía está abierta<span id="hazte-miembrx-precio">: 22 €/mes</span>.</p>
+        <p style="margin:0 0 18px"><span id="hazte-miembrx-ventaja">Las socixs entran antes a la preventa de cada taller y forman parte de la comunidad.</span> La membresía está abierta<span id="hazte-miembrx-precio">: tienes un período de prueba de 20 días gratis y, después, cuesta 22 €/mes</span>.</p>
         <a class="btn btn--primary" href="membresia.html">Hazte miembrx</a>
       </div>
     </div>
@@ -179,7 +179,9 @@
     document.getElementById("hazte-miembrx-ventaja").textContent = "Las socixs reservan su lugar en los talleres y encuentros y acceden a la comunidad online.";
   }
 
-  // Mientras dure el periodo gratis, el recuadro "¿Todavía no eres miembrx?" lo dice.
+  // Hasta el 3 de enero de 2027 el alta es gratis hasta esa fecha; desde
+  // entonces, cada alta tiene 20 días de prueba gratis (trial de Stripe en
+  // create-membership-session.js), que es el texto que viene en el HTML.
   if (Date.now() < Date.parse("2027-01-03T00:00:00+01:00")) {
     document.getElementById("hazte-miembrx-precio").textContent = ": gratis hasta el 3 de enero de 2027 y, desde entonces, 22 €/mes";
   }
