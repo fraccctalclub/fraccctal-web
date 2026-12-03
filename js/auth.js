@@ -1,4 +1,4 @@
-// Login de fundadoras: magic link por email, vía Supabase.
+// Login de la zona de socixs: email y contraseña, vía Supabase.
 // Se importa como módulo ES desde un CDN — no hace falta build ni npm para esto,
 // corre directo en el navegador.
 //
@@ -50,16 +50,42 @@ export async function checkMembership(email, { retries = 2, delayMs = 1500 } = {
   return false;
 }
 
-export async function sendMagicLink(email) {
+// Entrar con email y contraseña, sin pasar por el correo.
+export async function signInWithPassword(email, password) {
   if (!isConfigured) return { error: { message: "not_configured" } };
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  return { session: data?.session || null, error };
+}
 
-  const isMember = await checkMembership(email);
-  if (!isMember) return { error: { message: "no_es_socia" } };
+// "¿Primera vez o has olvidado tu contraseña?": el servidor comprueba que sea
+// socia y le manda un correo con un enlace de un solo uso (password-link.js).
+export async function requestPasswordLink(email) {
+  try {
+    const res = await fetch("/.netlify/functions/password-link", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.error) return { error: { message: data.error || "fallo" } };
+    return { error: null };
+  } catch {
+    return { error: { message: "fallo" } };
+  }
+}
 
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: `${window.location.origin}/preventa.html` },
-  });
+// Canjea el enlace de ese correo (?token_hash=...) por una sesión.
+export async function verifyPasswordLink(tokenHash) {
+  if (!isConfigured) return { error: { message: "not_configured" } };
+  const { data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "magiclink" });
+  return { session: data?.session || null, error };
+}
+
+// Crea o cambia la contraseña de quien tiene la sesión iniciada. La marca
+// tiene_contrasena sirve para dejar de mostrarle el aviso de "crea tu contraseña".
+export async function setPassword(password) {
+  if (!isConfigured) return { error: { message: "not_configured" } };
+  const { error } = await supabase.auth.updateUser({ password, data: { tiene_contrasena: true } });
   return { error };
 }
 

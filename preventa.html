@@ -44,12 +44,15 @@
 
     <div id="login-gate" style="text-align:center; display:none">
       <p class="eyebrow">Entra con tu email</p>
-      <h2 style="margin-bottom:24px">Te mandamos un link de acceso</h2>
-      <form id="login-form" class="form-inline">
-        <input type="email" id="login-email" placeholder="tu@email.com" required>
-        <button type="submit" class="btn btn--primary" id="login-submit">Enviarme el link</button>
+      <h2 style="margin-bottom:24px">Entra a tu espacio</h2>
+      <form id="login-form" class="form-login">
+        <input type="email" id="login-email" name="email" autocomplete="username" placeholder="tu@email.com" aria-label="Email" required>
+        <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Tu contraseña" aria-label="Contraseña" required>
+        <button type="submit" class="btn btn--primary" id="login-submit">Entrar</button>
       </form>
+      <p style="margin:16px 0 0"><a href="#" id="olvide-link">¿Primera vez o has olvidado tu contraseña?</a></p>
       <p id="login-mensaje" class="form-message" style="display:none"></p>
+      <p class="aviso-login"><strong>¿Ya eres socix y nunca has creado una contraseña?</strong> Hemos cambiado la forma de entrar: antes te mandábamos un enlace al correo cada vez y ahora se entra con contraseña. Escribe tu email arriba y pulsa «¿Primera vez o has olvidado tu contraseña?»: te llegará un correo para crearla. Solo hace falta una vez.</p>
 
       <div id="hazte-miembrx" style="max-width:520px; margin:48px auto 0; background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px">
         <p class="eyebrow" style="margin-bottom:8px">¿Todavía no eres socix?</p>
@@ -61,10 +64,25 @@
     <div id="founder-content" style="display:none">
       <div style="text-align:center; margin-bottom:32px">
         <p class="eyebrow">Bienvenida</p>
-        <p style="margin:0"><span id="user-email"></span> · <a href="#" id="logout-link">cerrar sesión</a></p>
+        <p style="margin:0"><span id="user-email"></span> · <a href="#" id="cambiar-contrasena-link">cambiar contraseña</a> · <a href="#" id="logout-link">cerrar sesión</a></p>
         <p style="margin:8px 0 0"><a href="#" id="portal-link">Gestionar mi membresía</a> · <a href="#" id="baja-link">Darme de baja</a></p>
         <p id="portal-mensaje" class="form-message form-message--error" style="display:none"></p>
       </div>
+      <!-- Crear o cambiar la contraseña. Sale sola a quien todavía no tiene
+           (user_metadata.tiene_contrasena) o llega desde el correo de
+           password-link.js; si no, con "cambiar contraseña". -->
+      <div id="crear-contrasena" class="mis-entradas" style="display:none">
+        <p class="eyebrow" style="margin-bottom:4px">Tu contraseña</p>
+        <h3 class="mis-entradas__titulo" id="contrasena-titulo" style="margin-top:12px">Crea tu contraseña</h3>
+        <p style="margin:0 0 18px" id="contrasena-texto">Así, la próxima vez entras con tu email y tu contraseña, sin pasar por el correo.</p>
+        <form id="contrasena-form" class="form-login form-login--izq">
+          <input type="email" id="contrasena-usuario" name="email" autocomplete="username" hidden>
+          <input type="password" id="contrasena-nueva" name="new-password" autocomplete="new-password" minlength="8" placeholder="Mínimo 8 caracteres" aria-label="Contraseña nueva" required>
+          <button type="submit" class="btn btn--primary" id="contrasena-submit">Guardar contraseña</button>
+        </form>
+        <p id="contrasena-mensaje" class="form-message" style="display:none"></p>
+      </div>
+
       <!-- Acceso a la comunidad. El enlace de DFOS es el mismo que llega en los correos
            (stripe-webhook.js, DFOS_LINK): si cambia, cambiarlo en los dos sitios. -->
       <div id="tu-comunidad" style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-bottom:48px">
@@ -158,7 +176,7 @@
 <script src="js/events.js"></script>
 <script src="js/main.js"></script>
 <script type="module">
-  import { sendMagicLink, getSession, signOut, isConfigured, checkMembership } from "./js/auth.js";
+  import { signInWithPassword, requestPasswordLink, verifyPasswordLink, setPassword, getSession, signOut, isConfigured, checkMembership } from "./js/auth.js";
 
   const loginGate = document.getElementById("login-gate");
   const founderContent = document.getElementById("founder-content");
@@ -173,6 +191,14 @@
   // sin depender de en qué orden decida el navegador correr los scripts.
   if (location.hash.includes("access_token")) {
     history.replaceState(null, "", location.pathname + location.search);
+  }
+  // Lo mismo con el enlace del correo de "crea tu contraseña"
+  // (?contrasena=1&token_hash=...): se guarda y se quita de la URL.
+  const paramsIniciales = new URLSearchParams(location.search);
+  let tokenContrasena = paramsIniciales.get("token_hash");
+  let vieneACrearContrasena = paramsIniciales.get("contrasena") === "1";
+  if (tokenContrasena || vieneACrearContrasena) {
+    history.replaceState(null, "", location.pathname);
   }
   const umamiScript = document.createElement("script");
   umamiScript.defer = true;
@@ -242,6 +268,19 @@
       return;
     }
 
+    // Llega desde el correo de "crea tu contraseña": se canjea el enlace.
+    if (tokenContrasena) {
+      const { error } = await verifyPasswordLink(tokenContrasena);
+      tokenContrasena = null;
+      if (error) {
+        vieneACrearContrasena = false;
+        const mensaje = document.getElementById("login-mensaje");
+        mensaje.style.display = "block";
+        mensaje.className = "form-message form-message--error";
+        mensaje.textContent = "Ese enlace ya se usó o ha caducado. Escribe tu email y pulsa «¿Primera vez o has olvidado tu contraseña?» para que te mandemos otro.";
+      }
+    }
+
     const session = await getSession();
 
     if (session) {
@@ -260,6 +299,11 @@
       loginGate.style.display = "none";
       founderContent.style.display = "block";
       document.getElementById("user-email").textContent = session.user.email;
+      document.getElementById("contrasena-usuario").value = session.user.email;
+      if (vieneACrearContrasena || !session.user.user_metadata?.tiene_contrasena) {
+        mostrarCrearContrasena({ cambiar: !!session.user.user_metadata?.tiene_contrasena, foco: vieneACrearContrasena });
+      }
+      vieneACrearContrasena = false;
       renderFounderEvents("founder-events");
       cargarMisEntradas(session);
 
@@ -275,31 +319,94 @@
     }
   }
 
+  const loginMensaje = document.getElementById("login-mensaje");
+  const avisar = (el, texto, { error = false, html = false } = {}) => {
+    el.style.display = "block";
+    el.className = error ? "form-message form-message--error" : "form-message";
+    el[html ? "innerHTML" : "textContent"] = texto;
+  };
+  const NO_ES_SOCIA = 'No encontramos ninguna membresía activa con ese email. Si ya pagaste, escríbenos a fraccctal.contact@gmail.com. Si todavía no eres socix, puedes <a href="membresia.html">hacerte socix aquí</a>.';
+
   document.getElementById("login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = document.getElementById("login-email").value.trim();
+    const email = document.getElementById("login-email").value.trim().toLowerCase();
+    const password = document.getElementById("login-password").value;
     const submitBtn = document.getElementById("login-submit");
-    const mensaje = document.getElementById("login-mensaje");
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "Enviando…";
+    submitBtn.textContent = "Entrando…";
+    loginMensaje.style.display = "none";
 
-    const { error } = await sendMagicLink(email);
-
-    mensaje.style.display = "block";
-    if (error?.message === "no_es_socia") {
-      mensaje.className = "form-message form-message--error";
-      mensaje.innerHTML = 'No encontramos ninguna membresía activa con ese email. Si ya pagaste, escríbenos a fraccctal.contact@gmail.com. Si todavía no eres socix, puedes <a href="membresia.html">hacerte socix aquí</a>.';
-    } else if (error) {
-      mensaje.className = "form-message form-message--error";
-      mensaje.textContent = "No pudimos enviar el enlace. Inténtalo de nuevo.";
+    const { error } = await signInWithPassword(email, password);
+    if (error) {
+      avisar(loginMensaje, "El email o la contraseña no coinciden. Si todavía no tienes contraseña, pulsa «¿Primera vez o has olvidado tu contraseña?».", { error: true });
     } else {
-      mensaje.className = "form-message";
-      mensaje.textContent = "Revisa tu email y haz clic en el enlace para entrar.";
+      document.getElementById("login-password").value = "";
+      await render();
     }
-
     submitBtn.disabled = false;
-    submitBtn.textContent = "Enviarme el link";
+    submitBtn.textContent = "Entrar";
+  });
+
+  document.getElementById("olvide-link").addEventListener("click", async (e) => {
+    e.preventDefault();
+    const campo = document.getElementById("login-email");
+    const email = campo.value.trim().toLowerCase();
+    if (!campo.checkValidity() || !email) {
+      avisar(loginMensaje, "Escribe tu email arriba y vuelve a pulsar «¿Primera vez o has olvidado tu contraseña?».", { error: true });
+      campo.focus();
+      return;
+    }
+    const link = e.currentTarget;
+    link.textContent = "Enviando…";
+    const { error } = await requestPasswordLink(email);
+    link.textContent = "¿Primera vez o has olvidado tu contraseña?";
+    if (error?.message === "no_es_socia") avisar(loginMensaje, NO_ES_SOCIA, { error: true, html: true });
+    else if (error) avisar(loginMensaje, "No pudimos enviar el correo. Inténtalo de nuevo en un rato.", { error: true });
+    else avisar(loginMensaje, `Te hemos mandado un correo a ${email} para crear tu contraseña. Solo hace falta una vez: después entras siempre desde aquí.`);
+  });
+
+  // Tarjeta para crear o cambiar la contraseña dentro del espacio de socixs.
+  function mostrarCrearContrasena({ cambiar = false, foco = false } = {}) {
+    const tarjeta = document.getElementById("crear-contrasena");
+    document.getElementById("contrasena-titulo").textContent = cambiar ? "Cambia tu contraseña" : "Crea tu contraseña";
+    document.getElementById("contrasena-texto").textContent = cambiar
+      ? "Escribe la contraseña nueva. La de antes deja de funcionar."
+      : "Así, la próxima vez entras con tu email y tu contraseña, sin pasar por el correo.";
+    document.getElementById("contrasena-form").style.display = "";
+    document.getElementById("contrasena-mensaje").style.display = "none";
+    tarjeta.style.display = "block";
+    if (foco) {
+      tarjeta.scrollIntoView({ block: "center" });
+      document.getElementById("contrasena-nueva").focus();
+    }
+  }
+
+  document.getElementById("cambiar-contrasena-link").addEventListener("click", (e) => {
+    e.preventDefault();
+    mostrarCrearContrasena({ cambiar: true, foco: true });
+  });
+
+  document.getElementById("contrasena-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const campo = document.getElementById("contrasena-nueva");
+    const boton = document.getElementById("contrasena-submit");
+    const mensaje = document.getElementById("contrasena-mensaje");
+    boton.disabled = true;
+    boton.textContent = "Guardando…";
+    const { error } = await setPassword(campo.value);
+    boton.disabled = false;
+    boton.textContent = "Guardar contraseña";
+    if (error) {
+      const misma = /different|same/i.test(error.message || "");
+      avisar(mensaje, misma
+        ? "Esa ya es tu contraseña. Si quieres cambiarla, escribe una distinta."
+        : "No pudimos guardar la contraseña. Prueba con otra (mínimo 8 caracteres) o cierra sesión y pide el correo de «¿Primera vez o has olvidado tu contraseña?».", { error: true });
+      return;
+    }
+    campo.value = "";
+    document.getElementById("contrasena-form").style.display = "none";
+    avisar(mensaje, "¡Listo! Desde ahora entras con tu email y esta contraseña. Si tu navegador te ofrece guardarla, dile que sí.");
   });
 
   document.getElementById("logout-link").addEventListener("click", async (e) => {
