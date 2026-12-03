@@ -76,6 +76,21 @@ const EVENTS = {
     // si se marca, el checkout pregunta qué necesita la persona.
     pideAccesibilidad: true,
   },
+  "un-yo-seguro-2027-01": {
+    title: "Un yo seguro: exploración creativa para el buen vivir",
+    slug: "/encuentros/un-yo-seguro",
+    roomCap: 18, // 18 asistentes + Irina y Nat (20 en sala, acordado con Sara el 3 dic 2026)
+    // Solo para la comunidad: la preventa de socixs dura hasta el final del taller,
+    // así se pide membresía también si se vende antes del 3 de enero de 2027.
+    membersOnlyUntil: "2027-01-31T00:00:00+01:00",
+    endsAt: "2027-01-31T00:00:00+01:00",
+    tiers: {
+      // BORRADOR: faltan el producto y los precios de Stripe (precio sin decidir).
+      early: { price: "TODO_PRICE_UN_YO_SEGURO_EARLY", cap: 4, seats: 1 },
+      general: { price: "TODO_PRICE_UN_YO_SEGURO_GENERAL", cap: 18, seats: 1 },
+    },
+    pideAccesibilidad: true,
+  },
 };
 
 const DEFAULT_EVENT_ID = "una-vida-de-fantasia-2026-09";

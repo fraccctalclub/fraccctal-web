@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- BORRADOR: mientras sea borrador la ficha no se indexa, no sale en los listados
+     (oculto: true en js/events.js), no está en el sitemap y no vende (precios TODO_
+     en netlify/functions/lib/events.js). Al publicar: quitar el noindex, añadir el
+     JSON-LD del Event con hora y lugar, y quitar el oculto. -->
+<meta name="robots" content="noindex">
+<title>Un yo seguro: exploración creativa para el buen vivir · Taller de arteterapia con Sara Villar · Fraccctal</title>
+<meta name="description" content="Un taller de arteterapia para encontrar tu propia seguridad, reconocer tus apoyos y conectar con ellos a través del cuerpo, el movimiento, la pintura y la escritura. Con Sara Villar. Sábado 30 de enero de 2027, Madrid.">
+<link rel="canonical" href="https://fraccctal.com/encuentros/un-yo-seguro">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fraccctal.com/encuentros/un-yo-seguro">
+<meta property="og:title" content="Un yo seguro: exploración creativa para el buen vivir · Taller de arteterapia con Sara Villar · Fraccctal">
+<meta property="og:description" content="Un taller de arteterapia para encontrar tu propia seguridad, reconocer tus apoyos y conectar con ellos. Con Sara Villar. Sábado 30 de enero de 2027, Madrid.">
+<meta property="og:site_name" content="Fraccctal">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Un yo seguro: exploración creativa para el buen vivir · Taller de arteterapia con Sara Villar · Fraccctal">
+<meta name="twitter:description" content="Un taller de arteterapia para encontrar tu propia seguridad, reconocer tus apoyos y conectar con ellos. Con Sara Villar. Sábado 30 de enero de 2027, Madrid.">
+<link rel="icon" type="image/png" href="/assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e087ac58-dba3-4486-9c45-344e54c3a58d"></script>
+<script defer src="/js/consent.js"></script>
+
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav__logo" href="/index.html"><img src="/assets/logo/LOGO_BLACK.png" alt="Fraccctal" width="377" height="53"></a>
+    <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links">
+      <li><a href="/encuentros.html" aria-current="page">Encuentros</a></li>
+      <li><a href="/quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="/membresia.html">Membresía</a></li>
+      <li><a href="/preventa.html">Para socixs</a></li>
+      <li><a href="/cartas.html">Cartas</a></li>
+      <li><a href="https://instagram.com/fraccctal" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" style="padding-bottom:40px">
+  <div class="wrap">
+    <p class="hero__lockup" id="hero-lockup">Taller</p>
+    <h1>Un yo seguro</h1>
+    <p style="font-family:var(--serif); font-size:clamp(1.25rem, 3.2vw, 1.7rem); line-height:1.25; margin:10px auto 0; max-width:36ch; text-wrap:balance">Exploración creativa para el buen vivir</p>
+    <p class="lede" style="margin-left:auto;margin-right:auto">Un taller de arteterapia con Sara Villar para encontrar tu propia seguridad, reconocer tus apoyos y conectar con ellos.</p>
+    <!-- El precio "desde" lo rellena el script con los datos del catálogo (js/events.js). -->
+    <p id="hero-datos" style="margin:-14px auto 0; font-size:0.95rem; color:var(--ink-soft); text-wrap:balance">Sábado 30 de enero · 3 horas, horario por confirmar · Madrid<span data-precio-wrap hidden> · desde <span data-precio="min"></span>&nbsp;€</span></p>
+    <!-- Flyer: PENDIENTE. Cuando esté, añadir aquí el bloque .hero__flyer como en las otras fichas. -->
+  </div>
+</header>
+
+<section class="section--tight">
+  <div class="wrap" style="max-width:65ch">
+
+    <template id="pasado-tpl">
+      <div id="pasado-box" style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-bottom:48px">
+        <p class="eyebrow" style="margin-bottom:16px">Encuentro pasado</p>
+        <p style="margin-top:0">Este taller se celebró el 30 de enero y ya no se pueden comprar entradas. Dejamos aquí la descripción por si quieres ver cómo fue.</p>
+        <p style="margin:16px 0 0"><a class="btn btn--ghost" href="/encuentros.html">Ver los próximos encuentros</a></p>
+      </div>
+    </template>
+
+    <div id="compra" style="scroll-margin-top:90px"></div>
+
+    <!-- Desde enero de 2027 los talleres son solo para la comunidad: siempre se
+         verifica el email antes de enseñar las entradas. -->
+    <div id="acceso-gate" hidden style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-bottom:48px">
+      <p class="eyebrow" style="margin-bottom:16px">Solo para la comunidad</p>
+      <p style="margin-top:0">Los talleres de Fraccctal son para lxs miembrxs de la comunidad. Escribe el email con el que te hiciste miembrx y te enseñamos las entradas.</p>
+      <p data-precio-wrap hidden style="margin:14px 0 0" id="gate-precios"></p>
+      <form id="acceso-form" class="form-inline" style="margin-top:16px">
+        <input type="email" id="acceso-email" placeholder="tu@email.com" required autocomplete="email">
+        <button type="submit" class="btn btn--primary" id="acceso-submit">Ver entradas</button>
+      </form>
+      <p id="acceso-mensaje" class="form-message" style="display:none; margin-top:12px"></p>
+      <p style="margin:16px 0 0; font-size:0.9rem"><a href="/membresia.html">¿Todavía no eres miembrx? Hazte miembrx<span id="acceso-gate-precio">: es gratis hasta el 3 de enero de 2027</span> y vuelve aquí a por tu entrada →</a></p>
+    </div>
+
+    <div id="tickets-box" hidden style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-bottom:48px">
+      <p class="eyebrow" style="margin-bottom:16px">Entradas</p>
+      <div class="checkbox-field" style="margin:0 0 24px">
+        <input type="checkbox" id="apoyo-checkbox">
+        <label for="apoyo-checkbox">Necesito algún apoyo para participar (movilidad, ritmo, cualquier otra cosa). Al pagar te preguntamos qué necesitas y te escribimos antes del taller.</label>
+      </div>
+      <div style="display:grid; gap:14px">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+          <div>
+            <strong>Early bird<span data-precio-wrap hidden> — <span data-precio="early"></span>&nbsp;€</span></strong>
+            <p id="early-quedan" style="margin:2px 0 0; color:var(--ink-soft); font-size:0.9rem" hidden></p>
+          </div>
+          <button class="btn btn--primary" id="btn-early" disabled>Comprar</button>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:14px; border-top:1px solid var(--line)">
+          <div>
+            <strong>General<span data-precio-wrap hidden> — <span data-precio="general"></span>&nbsp;€</span></strong>
+            <p id="general-quedan" style="margin:2px 0 0; color:var(--ink-soft); font-size:0.9rem" hidden></p>
+          </div>
+          <button class="btn btn--primary" id="btn-general" disabled>Comprar</button>
+        </div>
+      </div>
+      <div id="waitlist-box" hidden style="margin-top:24px; padding-top:20px; border-top:1px solid var(--line)">
+        <p style="margin:0 0 4px"><strong>Lista de espera</strong></p>
+        <p style="margin:0 0 14px; color:var(--ink-soft); font-size:0.9rem">Las plazas se han agotado. Si se libera alguna, te escribimos por orden de llegada. Solo usaremos tu email para eso.</p>
+        <form id="waitlist-form" class="form-inline">
+          <input type="text" id="waitlist-nombre" placeholder="Tu nombre" required autocomplete="given-name">
+          <input type="email" id="waitlist-email" placeholder="tu@email.com" required autocomplete="email">
+          <button type="submit" class="btn btn--primary" id="waitlist-submit">Apuntarme</button>
+        </form>
+        <p id="waitlist-mensaje" class="form-message" style="display:none; margin-top:12px"></p>
+      </div>
+      <p id="tickets-mensaje" class="form-message" style="display:none; margin-top:16px"></p>
+    </div>
+
+    <p><em>Un yo seguro</em> es un taller en el que, a través de la arteterapia, buscamos nuestra propia seguridad y nuestros apoyos, y aprendemos a conectar con ellos.</p>
+
+    <p>Los apoyos son todo aquello que nos sostiene en el día a día: una amiga, el mar, una respiración, un paseo por el parque, un rato en comunidad. Cada persona tiene los suyos, y no siempre nos damos cuenta de en qué nos estamos apoyando.</p>
+
+    <p>Es un pequeño viaje en grupo, con espacio para lo propio. Durante tres horas usamos el cuerpo y el arte (el movimiento, la pintura y la escritura) para explorar qué nos da seguridad y cómo se siente eso en el cuerpo. Se cuida el ritmo y las necesidades de cada persona.</p>
+
+    <p>Sara guía las propuestas, pero el grupo también puede ir aportando y creando con ella, como un organismo vivo.</p>
+
+    <p>No hace falta experiencia con el arte ni con el movimiento: solo ganas de explorar y de crear.</p>
+
+    <h2 style="margin-top:56px">Cómo será</h2>
+    <ul>
+      <li><strong>Llegar al cuerpo.</strong> Empezamos con respiración y movimiento libre para estar presentes y abrir los sentidos.</li>
+      <li><strong>Imaginar.</strong> Una visualización guiada para imaginar un lugar en el que te sientas a salvo.</li>
+      <li><strong>Construir tu espacio seguro.</strong> Le damos forma con tintas, objetos y otros materiales, como una pequeña instalación.</li>
+      <li><strong>Pintar y escribir.</strong> Expresión plástica y palabra, para sacar fuera lo que se ha movido dentro.</li>
+      <li><strong>Responder con arte.</strong> Compartimos lo creado y practicamos las <em>resonancias estéticas</em>: responder a lo que comparte otra persona con un pequeño poema, un dibujo o una danza breve.</li>
+      <li><strong>Volver al cuerpo.</strong> Cerramos con un ejercicio corporal para asentar la experiencia y llevárnosla.</li>
+    </ul>
+
+    <h2 style="margin-top:56px">Qué te llevas</h2>
+    <ul>
+      <li><strong>Lo que crees en el taller:</strong> tus pinturas y tus textos.</li>
+      <li><strong>Más claridad sobre tus apoyos:</strong> en qué te sostienes y qué te ayuda a vivir mejor.</li>
+      <li><strong>Nuevas formas de conectar con ellos.</strong> Dibujar, escribir o construir un espacio también pueden convertirse en recursos para tu día a día.</li>
+      <li><strong>Un cuerpo más vivo y presente.</strong></li>
+      <li><strong>La experiencia de crear en grupo:</strong> dar y recibir respuestas artísticas de otras personas.</li>
+      <li><strong>Ganas de seguir explorando</strong> con tu propia creatividad.</li>
+    </ul>
+
+    <h2 style="margin-top:56px">Desde dónde trabaja Sara</h2>
+    <p>Sara trabaja desde la arteterapia expresivo-somática, con el método EC-EXATT®, que aprendió en el Instituto Poiesis de Barcelona. Une las artes expresivas, el cuerpo y una mirada informada en trauma.</p>
+    <p>En la práctica, significa pasar de un lenguaje a otro (del movimiento a la pintura, de la pintura a la palabra) y, al final, poner palabras a lo vivido.</p>
+
+    <h2 style="margin-top:56px">Y después, seguimos en DFOS</h2>
+    <p>DFOS es el lugar digital de nuestra comunidad: donde nos seguimos encontrando y compartiendo reflexiones después de cada encuentro, y donde vas a poder conocer al resto de asistentes de este taller. Como miembrx, ya tienes acceso.</p>
+
+    <h2 style="margin-top:56px">Quién facilita</h2>
+    <!-- Foto o logo de Sara: PENDIENTE. Cuando llegue, añadir aquí un bloque como #colab-media de Ver de oído. -->
+    <p>Sara Villar Palenzuela es psicóloga sanitaria y arteterapeuta, formada en la Escuela de Arteterapia Humanista y en el Instituto Poiesis. Acompaña procesos terapéuticos desde un enfoque que integra la palabra, el cuerpo y el arte.</p>
+    <p>Atiende en consulta en Ma'Wa, espacio de terapia y psicología, y facilita talleres grupales de arteterapia en Be Bright Movement Therapy, los dos en Gran Canaria. Además de arteterapia, se ha formado en Gestalt, educación somática, hipnosis ericksoniana y PNL.</p>
+    <p>Ha trabajado durante años en el sector social, en Madrid y en Gran Canaria, en proyectos educativos, comunitarios y de cooperación internacional con la Fundación Farrah, acompañando a infancias, mujeres y personas migrantes. Practica movimiento orgánico y escribe: el cuerpo y la palabra poética atraviesan todo lo que acompaña.</p>
+
+    <h2 style="margin-top:56px">Detalles prácticos</h2>
+    <ul>
+      <li><strong>Fecha:</strong> sábado 30 de enero de 2027</li>
+      <li><strong>Duración:</strong> 3 horas (horario por confirmar)</li>
+      <li><strong>Lugar:</strong> Madrid (por confirmar)</li>
+      <li><strong>Idioma:</strong> español</li>
+      <li data-precio-wrap hidden><strong>Entrada:</strong> early bird <span data-precio="early"></span>&nbsp;€ · general <span data-precio="general"></span>&nbsp;€</li>
+      <li><strong>Materiales:</strong> incluidos.</li>
+      <li><strong>Qué traer:</strong> ropa cómoda para moverte.</li>
+      <li><strong>Para quién:</strong> miembrxs de la comunidad de Fraccctal.</li>
+    </ul>
+
+    <h2 style="margin-top:56px">Lo que no es este taller</h2>
+    <ul>
+      <li>No es una clase de pintura ni de dibujo.</li>
+      <li>No hace falta saber pintar, escribir ni bailar.</li>
+      <li>Nadie va a valorar lo que crees.</li>
+      <li>No es una terapia individual ni sustituye un proceso terapéutico.</li>
+      <li>No tienes que contar nada que no quieras contar.</li>
+    </ul>
+
+    <p id="cta-final" style="margin-top:48px; text-align:center"><a class="btn btn--primary" href="#compra">Comprar entrada</a></p>
+
+    <p style="margin-top:56px; color:var(--ink-soft)">Fraccctal es un club nacido en Madrid en 2026. Creamos espacios para personas en tránsito — las que tienen la vida más o menos en orden pero sienten que algo no encaja. Cuatro pilares: placer, movimiento, conocimiento y curiosidad espiritual.</p>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="/assets/logo/LOGO_WHITE.png" alt="Fraccctal" width="377" height="53">
+      <p style="opacity:0.75;max-width:32ch">Un club con membresía, en Madrid.</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="/encuentros.html">Encuentros</a></li>
+      <li><a href="/quienes-somos.html">Quiénes somos</a></li>
+      <li><a href="/membresia.html">Membresía</a></li>
+      <li><a href="proponer-taller.html">Propón un taller</a></li>
+      <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=fraccctal.contact@gmail.com" target="_blank" rel="noopener">Contacto</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vb7tjMwGufIxndnWvc2J" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+  </div>
+  <div class="footer__bottom">
+    © 2026 Fraccctal. Madrid. ·
+    <a href="/aviso-legal.html">Aviso legal</a> ·
+    <a href="/privacidad.html">Privacidad</a> ·
+    <a href="/condiciones.html">Condiciones</a> ·
+    <a href="codigo-conducta.html">Código de conducta</a>
+  </div>
+</footer>
+
+<script src="/js/events.js"></script>
+<script src="/js/main.js"></script>
+<script type="module">
+  import { checkMembership } from "/js/auth.js";
+
+  const EVENT_ID = "un-yo-seguro-2027-01";
+  const NOMBRE = "Un yo seguro";
+  // Precios: salen del catálogo (js/events.js), no se escriben a mano en la ficha.
+  const EVENTO = typeof fraccctalEvento === "function" ? fraccctalEvento(EVENT_ID) : null;
+  const PRECIO_TIER = Object.fromEntries((EVENTO?.offers || []).map((o) => [o.tier, o.price]));
+  if (Object.keys(PRECIO_TIER).length) {
+    const precios = { ...PRECIO_TIER, min: Math.min(...Object.values(PRECIO_TIER)) };
+    document.querySelectorAll("[data-precio]").forEach((el) => {
+      if (precios[el.dataset.precio] != null) el.textContent = precios[el.dataset.precio];
+    });
+    document.getElementById("gate-precios").textContent =
+      (EVENTO.offers || []).map((o) => `${o.name} ${o.price} €`).join(" · ");
+    document.querySelectorAll("[data-precio-wrap]").forEach((el) => {
+      el.hidden = false;
+    });
+  }
+  // Terminado el taller la página se queda como ficha: sin entradas ni gate.
+  const ENDED = new Date() >= new Date("2027-01-31T00:00:00+01:00");
+
+  // Hasta el 3 de enero de 2027 la membresía es gratis; desde entonces, 20 días de prueba.
+  if (Date.now() >= Date.parse("2027-01-03T00:00:00+01:00")) {
+    document.getElementById("acceso-gate-precio").textContent = ": tienes 20 días de prueba gratis";
+  }
+
+  const accesoGate = document.getElementById("acceso-gate");
+  const ticketsBox = document.getElementById("tickets-box");
+  const accesoForm = document.getElementById("acceso-form");
+  const accesoMensaje = document.getElementById("acceso-mensaje");
+  let verifiedEmail = null;
+
+  const btnEarly = document.getElementById("btn-early");
+  const btnGeneral = document.getElementById("btn-general");
+  const earlyQuedan = document.getElementById("early-quedan");
+  const generalQuedan = document.getElementById("general-quedan");
+  const mensaje = document.getElementById("tickets-mensaje");
+  const waitlistBox = document.getElementById("waitlist-box");
+
+  document.getElementById("waitlist-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById("waitlist-submit");
+    const msg = document.getElementById("waitlist-mensaje");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Apuntando…";
+    msg.style.display = "none";
+    try {
+      const res = await fetch("/.netlify/functions/join-waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          event: EVENT_ID,
+          email: document.getElementById("waitlist-email").value,
+          nombre: document.getElementById("waitlist-nombre").value,
+        }),
+      });
+      const data = await res.json();
+      msg.style.display = "block";
+      if (res.ok && data.ok) {
+        msg.className = "form-message";
+        msg.textContent = "Listo, estás en la lista. Si se libera una plaza, te escribimos.";
+        document.getElementById("waitlist-form").style.display = "none";
+        return;
+      }
+      msg.className = "form-message form-message--error";
+      msg.textContent = data.error === "email_invalido"
+        ? "Revisa el email, parece que tiene un error."
+        : data.error === "nombre_requerido"
+        ? "Escribe tu nombre para apuntarte."
+        : "No pudimos apuntarte. Inténtalo de nuevo.";
+    } catch {
+      msg.style.display = "block";
+      msg.className = "form-message form-message--error";
+      msg.textContent = "No pudimos apuntarte. Inténtalo de nuevo.";
+    }
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Apuntarme";
+  });
+
+  const params = new URLSearchParams(location.search);
+  const vieneDeCompra = params.get("compra") === "ok" || params.get("compra") === "cancelado";
+
+  if (ENDED) {
+    const tpl = document.getElementById("pasado-tpl");
+    tpl.parentNode.insertBefore(tpl.content.cloneNode(true), tpl);
+    document.getElementById("cta-final").hidden = true;
+    const lock = document.getElementById("hero-lockup");
+    lock.textContent = lock.textContent + " · Ya realizado";
+  } else if (vieneDeCompra) {
+    ticketsBox.hidden = false;
+    mensaje.style.display = "block";
+    if (params.get("compra") === "ok") {
+      const sid = params.get("sid");
+      const tierComprado = params.get("tier");
+      const claveMedida = "fraccctal_medida_" + sid;
+      let yaMedida = false;
+      try { yaMedida = !!sessionStorage.getItem(claveMedida); } catch {}
+      if (sid && PRECIO_TIER[tierComprado] && !yaMedida && typeof fraccctalTrack === "function") {
+        fraccctalTrack(
+          "Purchase",
+          { value: PRECIO_TIER[tierComprado], currency: "EUR", content_ids: [EVENT_ID], content_type: "product", content_name: NOMBRE },
+          sid
+        );
+        try { sessionStorage.setItem(claveMedida, "1"); } catch {}
+      }
+      mensaje.className = "form-message";
+      mensaje.textContent = "¡Listo! Tu entrada quedó confirmada — revisa tu email.";
+    } else {
+      mensaje.className = "form-message form-message--error";
+      mensaje.textContent = "El pago no se completó. Vuelve a escribir tu email arriba para intentarlo otra vez.";
+      accesoGate.hidden = false;
+      ticketsBox.hidden = true;
+    }
+    cargarDisponibilidad();
+  } else {
+    accesoGate.hidden = false;
+  }
+
+  accesoForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("acceso-email").value.trim();
+    const submitBtn = document.getElementById("acceso-submit");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Comprobando…";
+    accesoMensaje.style.display = "none";
+
+    const isMember = await checkMembership(email);
+
+    if (isMember) {
+      verifiedEmail = email;
+      accesoGate.hidden = true;
+      ticketsBox.hidden = false;
+      mensaje.style.display = "none";
+      cargarDisponibilidad();
+    } else {
+      accesoMensaje.style.display = "block";
+      accesoMensaje.className = "form-message form-message--error";
+      accesoMensaje.innerHTML = 'No encontramos ninguna membresía activa con ese email. Si todavía no eres miembrx, puedes <a href="/membresia.html">hacerte miembrx aquí</a> y volver a por tu entrada.';
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Ver entradas";
+  });
+
+  // No se publica cuántas plazas quedan ni cuántas se han vendido: solo "Agotado".
+  function mostrarQuedan(el, quedan) {
+    el.textContent = quedan <= 0 ? "Agotado" : "";
+    el.hidden = !el.textContent;
+  }
+
+  async function cargarDisponibilidad() {
+    try {
+      const res = await fetch(`/.netlify/functions/event-status?event=${EVENT_ID}`);
+      const data = await res.json();
+
+      mostrarQuedan(earlyQuedan, data.early.quedan);
+      btnEarly.disabled = data.early.quedan <= 0;
+      btnEarly.textContent = data.early.quedan > 0 ? "Comprar" : "Agotado";
+
+      mostrarQuedan(generalQuedan, data.general.quedan);
+      btnGeneral.disabled = data.general.quedan <= 0;
+      btnGeneral.textContent = data.general.quedan > 0 ? "Comprar" : "Agotado";
+
+      waitlistBox.hidden = !(data.early.quedan <= 0 && data.general.quedan <= 0);
+    } catch {
+      [earlyQuedan, generalQuedan].forEach((el) => {
+        el.textContent = "No pudimos consultar la disponibilidad.";
+        el.hidden = false;
+      });
+    }
+  }
+
+  async function comprar(tier, btn) {
+    const payload = { event: EVENT_ID, tier, email: verifiedEmail, necesita_apoyo: document.getElementById("apoyo-checkbox").checked };
+
+    btn.disabled = true;
+    const textoOriginal = btn.textContent;
+    btn.textContent = "Redirigiendo…";
+    mensaje.style.display = "none";
+
+    try {
+      const res = await fetch("/.netlify/functions/create-event-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (res.ok && data.url) {
+        fraccctalIrAlPago(
+          data.url,
+          { value: PRECIO_TIER[tier], currency: "EUR", content_ids: [EVENT_ID], content_type: "product", content_name: NOMBRE },
+          null
+        );
+        return;
+      }
+      mensaje.style.display = "block";
+      mensaje.className = "form-message form-message--error";
+      mensaje.textContent = data.error === "agotado"
+        ? "Justo se acaba de agotar este cupo. Prueba con la otra entrada."
+        : data.error === "solo_socias"
+        ? "Las entradas son para miembrxs. Vuelve a escribir tu email arriba."
+        : data.error === "baja_reciente"
+        ? `Te diste de baja hace poco: podrás volver a darte de alta a partir del ${data.hasta_label}.`
+        : "No pudimos iniciar la compra. Inténtalo de nuevo.";
+    } catch {
+      mensaje.style.display = "block";
+      mensaje.className = "form-message form-message--error";
+      mensaje.textContent = "No pudimos iniciar la compra. Inténtalo de nuevo.";
+    }
+
+    btn.disabled = false;
+    btn.textContent = textoOriginal;
+    cargarDisponibilidad();
+  }
+
+  btnEarly.addEventListener("click", () => comprar("early", btnEarly));
+  btnGeneral.addEventListener("click", () => comprar("general", btnGeneral));
+</script>
+</body>
+</html>

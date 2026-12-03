@@ -67,6 +67,12 @@
   to = "/encuentro-ver-de-oido.html"
   status = 200
 
+# URL linda para el taller "Un yo seguro" (borrador, enero 2027).
+[[redirects]]
+  from = "/encuentros/un-yo-seguro"
+  to = "/encuentro-un-yo-seguro.html"
+  status = 200
+
 # Apple y los buscadores piden el icono en la raíz; las páginas ya apuntan a
 # assets/logo/favicon-180.png, esto evita el 404.
 [[redirects]]

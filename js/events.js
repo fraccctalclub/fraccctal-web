@@ -41,6 +41,32 @@
 
 const FRACCCTAL_EVENTS = [
   {
+    // BORRADOR: oculto hasta tener precio, horario, lugar y flyer.
+    id: "un-yo-seguro-2027-01",
+    title: "Un yo seguro: exploración creativa para el buen vivir",
+    dateLabel: "30",
+    dateMonth: "ENE",
+    dateSort: "2027-01-30",
+    venue: "",
+    flyer: "",
+    flyerThumb: "",
+    city: "Madrid",
+    price: "",
+    founderPrice: "",
+    founderTicketsUrl: "/encuentros/un-yo-seguro",
+    tag: ["movimiento", "conocimiento"],
+    facilitators: "Sara Villar",
+    description:
+      "Un taller de arteterapia para encontrar tu propia seguridad, reconocer tus apoyos y conectar con ellos a través del cuerpo, la pintura y la escritura.",
+    ticketsUrl: "/encuentros/un-yo-seguro",
+    lumaUrl: "",
+    detailUrl: "/encuentros/un-yo-seguro",
+    // startsAt / endsAt: añadir cuando se confirme el horario.
+    offers: [],
+    status: "proximamente",
+    oculto: true,
+  },
+  {
     id: "lo-que-el-hambre-sabe-2026-11",
     title: "Lo que el hambre sabe: Entender el antojo, amasar el snack",
     dateLabel: "28",
