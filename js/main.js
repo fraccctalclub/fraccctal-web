@@ -136,7 +136,9 @@ function renderFounderEvents(containerId, conEntrada = []) {
 // my-tickets ({ event_id, tier, plazas, invitadx }) y lo cruza con el catálogo
 // de encuentros. Arriba, los próximos (con fecha, hora y lugar); abajo, a los
 // que ya fue.
-function renderMisEntradas(containerId, entradas) {
+// opciones.nueva: id del encuentro recién comprado (vuelve de Stripe); su
+// entrada sale destacada.
+function renderMisEntradas(containerId, entradas, opciones = {}) {
   const el = document.getElementById(containerId);
   if (!el || typeof fraccctalEvento !== "function") return;
 
@@ -175,7 +177,8 @@ function renderMisEntradas(containerId, entradas) {
     ? `<ul class="entradas">${proximas
         .map(
           (t) => `
-        <li class="entrada">
+        <li class="entrada${t.event_id === opciones.nueva ? " entrada--nueva" : ""}">
+          ${t.event_id === opciones.nueva ? `<span class="entrada__nueva">¡nueva!</span>` : ""}
           <div class="entrada__talon">
             ${t.ev.flyerThumb || t.ev.flyer ? `<img src="${t.ev.flyerThumb || t.ev.flyer}" alt="" loading="lazy">` : ""}
             <span class="entrada__dia">${t.ev.dateLabel}<span>${t.ev.dateMonth}</span></span>

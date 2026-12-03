@@ -316,8 +316,9 @@ exports.handler = async (event) => {
     "line_items[0][quantity]": "1",
     "metadata[event_id]": eventId,
     "metadata[ticket_tier]": tier,
-    // tier y sid (sesión de Stripe) los lee la ficha para medir la compra sin duplicarla.
-    success_url: `${origin}${eventConfig.slug}?compra=ok&tier=${tier}&sid={CHECKOUT_SESSION_ID}${hacerseFundadora || hacerseMiembro ? "&alta=1" : ""}`,
+    // ticket-auto-login.js deja a las socixs dentro de su espacio, con la entrada
+    // a la vista; al resto las devuelve a la ficha (?compra=ok&tier&sid), que mide la compra.
+    success_url: `${origin}/.netlify/functions/ticket-auto-login?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}${eventConfig.slug}?compra=cancelado`,
   });
 

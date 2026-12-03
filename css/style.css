@@ -433,6 +433,38 @@ section { padding: 96px 0; }
 
 .mis-entradas__vacio { margin: 8px 0 0; color: var(--ink-soft); }
 
+.mis-entradas__ok {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+}
+
+/* Entrada recién comprada: pegatina y un pequeño salto al aparecer. */
+.entrada__nueva {
+  position: absolute;
+  top: -12px;
+  right: 18px;
+  z-index: 1;
+  padding: 4px 12px;
+  background: var(--rotulador);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  transform: rotate(6deg);
+}
+.entrada--nueva { animation: entrada-llega 0.6s ease-out both; }
+.entrada--nueva .entrada__cuerpo h4 { padding-right: 58px; }
+@keyframes entrada-llega {
+  from { transform: translateY(14px) rotate(-1.5deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrada--nueva { animation: none; }
+}
+
 /* Cada entrada parece una entrada de papel: talón con la fecha, línea
    perforada y muescas a los lados. */
 .entradas {

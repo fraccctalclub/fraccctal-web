@@ -197,7 +197,11 @@
   const paramsIniciales = new URLSearchParams(location.search);
   let tokenContrasena = paramsIniciales.get("token_hash");
   let vieneACrearContrasena = paramsIniciales.get("contrasena") === "1";
-  if (tokenContrasena || vieneACrearContrasena) {
+  // Vuelve de pagar una entrada (ticket-auto-login.js): ?compra=ok&evento&tier&sid.
+  const compra = paramsIniciales.get("compra") === "ok" && paramsIniciales.get("evento")
+    ? { evento: paramsIniciales.get("evento"), tier: paramsIniciales.get("tier") || "", sid: paramsIniciales.get("sid") || "" }
+    : null;
+  if (tokenContrasena || vieneACrearContrasena || compra) {
     history.replaceState(null, "", location.pathname);
   }
   const umamiScript = document.createElement("script");
@@ -230,6 +234,37 @@
 
   // Entradas de quien ha entrado. El servidor saca el email de la sesión, no
   // de algo que mande la página.
+  // Recién pagada, la entrada la guarda el webhook de Stripe y puede tardar unos
+  // segundos: se vuelve a preguntar un par de veces y, si aún no está, se
+  // muestra igual (el pago ya lo confirmó ticket-auto-login.js).
+  async function conLaEntradaNueva(session, entradas) {
+    for (let i = 0; i < 4 && !entradas.some((t) => t.event_id === compra.evento); i++) {
+      await new Promise((r) => setTimeout(r, 2000));
+      try {
+        const res = await fetch("/.netlify/functions/my-tickets", { method: "POST", headers: { Authorization: `Bearer ${session.access_token}` } });
+        if (res.ok) entradas = (await res.json()).entradas || entradas;
+      } catch {}
+    }
+    if (!entradas.some((t) => t.event_id === compra.evento)) {
+      entradas = entradas.concat({ event_id: compra.evento, tier: compra.tier, plazas: compra.tier === "amigxs" ? 2 : 1, invitadx: false });
+    }
+    return entradas;
+  }
+
+  // Aviso de compra arriba de "Mis entradas".
+  function avisoDeCompra(session) {
+    const ev = fraccctalEvento(compra.evento);
+    if (!ev) return;
+    const aviso = document.createElement("p");
+    aviso.className = "mis-entradas__ok";
+    aviso.innerHTML = `<strong>¡Listo! Ya tienes tu entrada para ${ev.title}.</strong> Te hemos mandado la confirmación por correo.${
+      session.user.user_metadata?.tiene_contrasena ? "" : " Crea tu contraseña aquí arriba para entrar la próxima vez sin pasar por el correo."
+    }`;
+    const caja = document.getElementById("mis-entradas");
+    caja.insertBefore(aviso, caja.firstChild);
+    caja.scrollIntoView({ block: "start" });
+  }
+
   async function cargarMisEntradas(session) {
     const lista = document.getElementById("mis-entradas-lista");
     try {
@@ -241,7 +276,8 @@
       let { entradas, organizadora } = await res.json();
       // Las organizadoras están en todos los encuentros.
       if (organizadora) entradas = FRACCCTAL_EVENTS.map((e) => ({ event_id: e.id, tier: "organizacion", plazas: 1, invitadx: false }));
-      renderMisEntradas("mis-entradas-lista", entradas);
+      if (compra && !organizadora) entradas = await conLaEntradaNueva(session, entradas || []);
+      renderMisEntradas("mis-entradas-lista", entradas, { nueva: compra?.evento });
       renderFounderEvents("founder-events", (entradas || []).map((t) => t.event_id));
     } catch {
       lista.innerHTML = '<p class="mis-entradas__vacio">No pudimos cargar tus entradas ahora mismo. Prueba a recargar la página en un rato.</p>';
@@ -276,8 +312,10 @@
         vieneACrearContrasena = false;
         const mensaje = document.getElementById("login-mensaje");
         mensaje.style.display = "block";
-        mensaje.className = "form-message form-message--error";
-        mensaje.textContent = "Ese enlace ya se usó o ha caducado. Escribe tu email y pulsa «¿Primera vez o has olvidado tu contraseña?» para que te mandemos otro.";
+        mensaje.className = compra ? "form-message" : "form-message form-message--error";
+        mensaje.textContent = compra
+          ? "¡Listo! Tu entrada está confirmada y te llegará la confirmación por correo. Entra con tu email y tu contraseña para verla en tu espacio."
+          : "Ese enlace ya se usó o ha caducado. Escribe tu email y pulsa «¿Primera vez o has olvidado tu contraseña?» para que te mandemos otro.";
       }
     }
 
@@ -287,7 +325,9 @@
       // Que haya una sesión de Supabase no alcanza: cualquier email puede
       // pedirse un magic link. Confirmamos que sea una fundadora o miembro
       // activa antes de mostrar nada.
-      const isMember = await checkMembership(session.user.email);
+      // Si se hizo socix en el mismo pago, su alta la guarda el webhook y puede
+      // tardar unos segundos: se le da más margen.
+      const isMember = await checkMembership(session.user.email, compra ? { retries: 6, delayMs: 2000 } : undefined);
       if (!isMember) {
         await signOut();
         loginGate.style.display = "block";
@@ -305,7 +345,23 @@
       }
       vieneACrearContrasena = false;
       renderFounderEvents("founder-events");
+      if (compra) avisoDeCompra(session);
       cargarMisEntradas(session);
+
+      // Medición de la compra de la entrada (antes la hacía la ficha). La clave
+      // por sesión de Stripe evita contarla dos veces.
+      if (compra?.sid) {
+        consentListo.then(() => {
+          const ev = fraccctalEvento(compra.evento);
+          const precio = ev?.offers?.find((o) => o.tier === compra.tier)?.price;
+          const clave = "fraccctal_medida_" + compra.sid;
+          let yaMedida = false;
+          try { yaMedida = !!sessionStorage.getItem(clave); } catch {}
+          if (!ev || !precio || yaMedida || typeof fraccctalTrack !== "function") return;
+          fraccctalTrack("Purchase", { value: precio, currency: "EUR", content_ids: [ev.id], content_type: "product", content_name: ev.title }, compra.sid);
+          try { sessionStorage.setItem(clave, "1"); } catch {}
+        });
+      }
 
       // Primera entrada tras pagar el alta de socia: se mide el registro.
       consentListo.then(() => {
