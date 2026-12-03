@@ -75,6 +75,8 @@ const EVENTS = {
     // La ficha tiene una casilla de "dificultad auditiva o apoyo para participar":
     // si se marca, el checkout pregunta qué necesita la persona.
     pideAccesibilidad: true,
+    // Campo "código promocional" en el checkout (código CCC, −10 %, desde el 3 dic 2026).
+    permiteCodigos: true,
   },
   "un-yo-seguro-2027-01": {
     title: "Un yo seguro: exploración creativa para el buen vivir",
