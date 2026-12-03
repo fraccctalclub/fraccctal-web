@@ -325,3 +325,31 @@ function initSubrayados() {
   marcas.forEach((m) => io.observe(m));
 }
 document.addEventListener("DOMContentLoaded", initSubrayados);
+
+// Home: las frases de asistentes van cambiando solas mientras se ven.
+// Con movimiento reducido no cambian solas; el botón "otra frase" siempre funciona.
+function initTestimonios() {
+  const caja = document.querySelector(".testimonios");
+  if (!caja) return;
+  const frases = [...caja.querySelectorAll(".frase")];
+  if (frases.length < 2) return;
+  let i = 0;
+  const siguiente = () => {
+    frases[i].classList.remove("is-activa");
+    i = (i + 1) % frases.length;
+    frases[i].classList.add("is-activa");
+  };
+  caja.querySelector(".testimonios__otra").addEventListener("click", siguiente);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+  let timer = null, encima = false;
+  caja.addEventListener("mouseenter", () => { encima = true; });
+  caja.addEventListener("mouseleave", () => { encima = false; });
+  new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (e.isIntersecting && !timer) timer = setInterval(() => { if (!encima) siguiente(); }, 6000);
+      if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    });
+  }, { threshold: 0.5 }).observe(caja);
+}
+document.addEventListener("DOMContentLoaded", initTestimonios);

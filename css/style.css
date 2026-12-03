@@ -1161,3 +1161,91 @@ footer a:hover { opacity: 1; }
   .js-subrayado .subrayado { background-size: 100% 0.5em; }
   .event-card__thumb, .hero__flyer { transition: none; }
 }
+
+/* ---------- Frases de asistentes (bocadillos) ---------- */
+.frase {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 18px 20px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.frase::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 34px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  background: var(--bg);
+  transform: rotate(45deg);
+}
+.frase p { margin: 0; }
+.frase cite {
+  display: block;
+  margin-top: 10px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--ink-soft);
+}
+
+/* Home: una frase cada vez, debajo del bucle (js/main.js, initTestimonios) */
+.testimonios {
+  max-width: 340px;
+  margin: 44px auto 0;
+}
+.testimonios__titulo {
+  margin: 0 0 18px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.testimonios__pila {
+  display: grid;
+  transform: rotate(1deg);
+}
+.testimonios__pila .frase {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+.testimonios__pila .frase.is-activa { opacity: 1; visibility: visible; }
+.testimonios__otra {
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Fichas: dos frases debajo de "Cómo fue" */
+.como-fue__frases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 48px;
+}
+.como-fue__frases .frase:nth-child(1) { transform: rotate(-1deg); }
+.como-fue__frases .frase:nth-child(2) { transform: rotate(1.2deg); }
+@media (max-width: 620px) {
+  .como-fue__frases { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonios__pila .frase { transition: none; }
+}
