@@ -288,3 +288,40 @@ function initFotosPila() {
   });
 }
 document.addEventListener("DOMContentLoaded", initFotosPila);
+
+// Home: el bucle de fotos solo corre cuando se ve, y no corre con movimiento reducido.
+function initComunidadLoop() {
+  const video = document.querySelector(".comunidad-loop video");
+  if (!video) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
+    return;
+  }
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => (e.isIntersecting ? video.play().catch(() => {}) : video.pause()));
+  }, { threshold: 0.2 }).observe(video);
+}
+document.addEventListener("DOMContentLoaded", initComunidadLoop);
+
+// Subrayados amarillos: se pintan cuando el texto entra en pantalla.
+function initSubrayados() {
+  const marcas = document.querySelectorAll(".subrayado");
+  if (!marcas.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // Se esconden sin animar (si no, se verían encogerse antes de pintarse).
+  marcas.forEach((m) => { m.style.transition = "none"; });
+  document.documentElement.classList.add("js-subrayado");
+  void document.body.offsetHeight;
+  marcas.forEach((m) => { m.style.transition = ""; });
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      setTimeout(() => e.target.classList.add("is-visible"), 250);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.8 });
+  marcas.forEach((m) => io.observe(m));
+}
+document.addEventListener("DOMContentLoaded", initSubrayados);

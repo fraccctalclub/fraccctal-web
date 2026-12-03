@@ -954,3 +954,208 @@ footer a:hover { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .fotos-pila img { transition: none; }
 }
+
+/* ---------- Ventana tipo escritorio viejo (home y "Cómo fue") ---------- */
+.ventana {
+  position: relative;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.ventana__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--accent-blue);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.ventana__botones { display: flex; gap: 4px; }
+.ventana__botones i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+.ventana__estado {
+  margin: 0;
+  padding: 5px 8px;
+  border-top: 2px solid var(--ink);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+/* "Cómo fue": la pila de polaroids vive dentro de la ventana */
+.ventana--fotos { max-width: 360px; margin: 0 auto; }
+.ventana--fotos.ventana--apaisada { max-width: 400px; }
+.ventana--video { width: 100%; max-width: 300px; margin: 0 auto; }
+.ventana--video .video-resumen { max-width: none; border-radius: 0; box-shadow: none; }
+.ventana__cuerpo {
+  overflow: hidden;
+  padding: 26px 28px 30px;
+  background: var(--bg-alt);
+}
+
+/* ---------- Home: bucle de fotos de la comunidad, estética internet art ---------- */
+.comunidad { align-items: center; }
+.comunidad-ventana {
+  max-width: 340px;
+  margin: 0 auto;
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(-1.5deg);
+}
+.comunidad-loop {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #1d1b18;
+}
+.comunidad-loop video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+.comunidad-loop::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  animation: comunidad-grano 0.9s steps(5) infinite;
+}
+.comunidad-rec {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+}
+.comunidad-rec::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: #ff3b30;
+  animation: comunidad-rec 1.2s steps(1) infinite;
+}
+@keyframes comunidad-rec { 50% { opacity: 0; } }
+.comunidad-sticker {
+  position: absolute;
+  right: -22px;
+  bottom: 28px;
+  z-index: 2;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #F4E85B;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(9deg);
+}
+@media (max-width: 480px) {
+  .comunidad-ventana { max-width: 300px; }
+  .comunidad-sticker { right: -8px; }
+}
+@keyframes comunidad-grano {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(5%, -3%); }
+  60% { transform: translate(-3%, -6%); }
+  80% { transform: translate(4%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comunidad-loop::after, .comunidad-rec::before { animation: none; }
+}
+
+/* ---------- Cinta de palabras que pasa (home, debajo del inicio) ---------- */
+.cinta {
+  overflow: hidden;
+  padding: 22px 0;
+}
+.cinta__banda {
+  margin: 0 -3%;
+  overflow: hidden;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: #F4E85B;
+  transform: rotate(-1.2deg);
+}
+.cinta__pista {
+  display: flex;
+  width: max-content;
+  padding: 9px 0;
+  animation: cinta 38s linear infinite;
+}
+.cinta__pista span {
+  flex-shrink: 0;
+  padding-right: 0.5em;
+  white-space: nowrap;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@keyframes cinta {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Subrayado de rotulador amarillo ---------- */
+.subrayado {
+  padding: 0 0.08em;
+  background-image: linear-gradient(100deg, rgba(244, 232, 91, 0) 0.5%, #F4E85B 2.5%, #F4E85B 96%, rgba(244, 232, 91, 0.3) 99%);
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 0.5em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Con JS, se pinta al entrar en pantalla (js/main.js, initSubrayados) */
+.js-subrayado .subrayado { background-size: 0% 0.5em; }
+.js-subrayado .subrayado.is-visible { background-size: 100% 0.5em; }
+
+/* ---------- Flyers que se inclinan al pasar el ratón ---------- */
+.event-card__thumb,
+.hero__flyer {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
+}
+@media (hover: hover) {
+  .event-card:hover .event-card__thumb {
+    position: relative;
+    z-index: 1;
+    transform: rotate(-8deg) scale(1.35);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .hero__flyer:hover {
+    transform: rotate(-2deg) translateY(-4px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinta__pista { animation: none; }
+  .subrayado { transition: none; }
+  .js-subrayado .subrayado { background-size: 100% 0.5em; }
+  .event-card__thumb, .hero__flyer { transition: none; }
+}
