@@ -42,9 +42,8 @@
       <li><a href="/encuentros.html" aria-current="page">Encuentros</a></li>
       <li><a href="/quienes-somos.html">Quiénes somos</a></li>
       <li><a href="/membresia.html">Membresía</a></li>
-      <li><a href="/preventa.html">Para socixs</a></li>
       <li><a href="/cartas.html">Cartas</a></li>
-      <li><a href="https://instagram.com/fraccctal" target="_blank" rel="noopener">Instagram</a></li>
+      <li class="nav__entrar"><a href="/preventa.html">Entrar</a></li>
     </ul>
   </div>
 </nav>
@@ -78,14 +77,14 @@
          verifica el email antes de enseñar las entradas. -->
     <div id="acceso-gate" hidden style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-bottom:48px">
       <p class="eyebrow" style="margin-bottom:16px">Solo para la comunidad</p>
-      <p style="margin-top:0">Los talleres de Fraccctal son para lxs miembrxs de la comunidad. Escribe el email con el que te hiciste miembrx y te enseñamos las entradas.</p>
+      <p style="margin-top:0">Los talleres de Fraccctal son para lxs socixs de la comunidad. Escribe el email con el que te hiciste socix y te enseñamos las entradas.</p>
       <p data-precio-wrap hidden style="margin:14px 0 0" id="gate-precios"></p>
       <form id="acceso-form" class="form-inline" style="margin-top:16px">
         <input type="email" id="acceso-email" placeholder="tu@email.com" required autocomplete="email">
         <button type="submit" class="btn btn--primary" id="acceso-submit">Ver entradas</button>
       </form>
       <p id="acceso-mensaje" class="form-message" style="display:none; margin-top:12px"></p>
-      <p style="margin:16px 0 0; font-size:0.9rem"><a href="/membresia.html">¿Todavía no eres miembrx? Hazte miembrx<span id="acceso-gate-precio">: es gratis hasta el 3 de enero de 2027</span> y vuelve aquí a por tu entrada →</a></p>
+      <p style="margin:16px 0 0; font-size:0.9rem"><a href="/membresia.html">¿Todavía no eres socix? Hazte socix<span id="acceso-gate-precio">: es gratis hasta el 3 de enero de 2027</span> y vuelve aquí a por tu entrada →</a></p>
     </div>
 
     <div id="tickets-box" hidden style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-bottom:48px">
@@ -158,7 +157,7 @@
     <p>En la práctica, significa pasar de un lenguaje a otro (del movimiento a la pintura, de la pintura a la palabra) y, al final, poner palabras a lo vivido.</p>
 
     <h2 style="margin-top:56px">Y después, seguimos en DFOS</h2>
-    <p>DFOS es el lugar digital de nuestra comunidad: donde nos seguimos encontrando y compartiendo reflexiones después de cada encuentro, y donde vas a poder conocer al resto de asistentes de este taller. Como miembrx, ya tienes acceso.</p>
+    <p>DFOS es el lugar digital de nuestra comunidad: donde nos seguimos encontrando y compartiendo reflexiones después de cada encuentro, y donde vas a poder conocer al resto de asistentes de este taller. Como socix, ya tienes acceso.</p>
 
     <h2 style="margin-top:56px">Quién facilita</h2>
     <!-- Foto o logo de Sara: PENDIENTE. Cuando llegue, añadir aquí un bloque como #colab-media de Ver de oído. -->
@@ -175,7 +174,7 @@
       <li data-precio-wrap hidden><strong>Entrada:</strong> early bird <span data-precio="early"></span>&nbsp;€ · general <span data-precio="general"></span>&nbsp;€</li>
       <li><strong>Materiales:</strong> incluidos.</li>
       <li><strong>Qué traer:</strong> ropa cómoda para moverte.</li>
-      <li><strong>Para quién:</strong> miembrxs de la comunidad de Fraccctal.</li>
+      <li><strong>Para quién:</strong> socixs de Fraccctal.</li>
     </ul>
 
     <h2 style="margin-top:56px">Lo que no es este taller</h2>
@@ -207,6 +206,7 @@
       <li><a href="proponer-taller.html">Propón un taller</a></li>
       <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=fraccctal.contact@gmail.com" target="_blank" rel="noopener">Contacto</a></li>
       <li><a href="https://whatsapp.com/channel/0029Vb7tjMwGufIxndnWvc2J" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="https://instagram.com/fraccctal" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
   </div>
   <div class="footer__bottom">
@@ -358,7 +358,7 @@
     } else {
       accesoMensaje.style.display = "block";
       accesoMensaje.className = "form-message form-message--error";
-      accesoMensaje.innerHTML = 'No encontramos ninguna membresía activa con ese email. Si todavía no eres miembrx, puedes <a href="/membresia.html">hacerte miembrx aquí</a> y volver a por tu entrada.';
+      accesoMensaje.innerHTML = 'No encontramos ninguna membresía activa con ese email. Si todavía no eres socix, puedes <a href="/membresia.html">hacerte socix aquí</a> y volver a por tu entrada.';
     }
 
     submitBtn.disabled = false;
@@ -421,7 +421,7 @@
       mensaje.textContent = data.error === "agotado"
         ? "Justo se acaba de agotar este cupo. Prueba con la otra entrada."
         : data.error === "solo_socias"
-        ? "Las entradas son para miembrxs. Vuelve a escribir tu email arriba."
+        ? "Las entradas son para socixs. Vuelve a escribir tu email arriba."
         : data.error === "baja_reciente"
         ? `Te diste de baja hace poco: podrás volver a darte de alta a partir del ${data.hasta_label}.`
         : "No pudimos iniciar la compra. Inténtalo de nuevo.";

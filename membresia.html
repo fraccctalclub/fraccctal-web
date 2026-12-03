@@ -39,9 +39,8 @@
       <li><a href="encuentros.html">Encuentros</a></li>
       <li><a href="quienes-somos.html">Quiénes somos</a></li>
       <li><a href="membresia.html" aria-current="page">Membresía</a></li>
-      <li><a href="preventa.html">Para socixs</a></li>
       <li><a href="cartas.html">Cartas</a></li>
-      <li><a href="https://instagram.com/fraccctal" target="_blank" rel="noopener">Instagram</a></li>
+      <li class="nav__entrar"><a href="preventa.html">Entrar</a></li>
     </ul>
   </div>
 </nav>
@@ -49,8 +48,9 @@
 <header class="hero" style="padding-bottom:56px">
   <div class="wrap">
     <p class="hero__lockup" id="hero-lockup">Membresía</p>
-    <h1 id="hero-titulo">Ya puedes hacerte miembrx</h1>
+    <h1 id="hero-titulo">Ya puedes hacerte socix</h1>
     <p class="lede" id="hero-lede" style="margin-left:auto;margin-right:auto">La membresía es la forma de pertenecer a Fraccctal: acceso a los encuentros, a la comunidad y al club de lectura y el walking club. El cupo de fundadorxs ya se completó y la membresía general está abierta: gratis hasta el 3 de enero de 2027 y después 22 €/mes.</p>
+    <p style="margin:20px auto 0; font-size:0.95rem"><a href="preventa.html">¿Ya eres socix? Entra aquí →</a></p>
   </div>
 </header>
 
@@ -79,7 +79,7 @@
           <ul id="tier-founder-list">
             <li>Gratis de septiembre a diciembre de 2026</li>
             <li>Precio fundador que no subirá más, aunque el precio general suba</li>
-            <li>Todo lo del tier Miembrx</li>
+            <li>Todo lo del tier Socix</li>
             <li>Círculo chico: das feedback, propones ideas y encuentros, y construyes el club con quienes lo hacemos.</li>
           </ul>
 
@@ -91,7 +91,7 @@
       <div class="tier tier--locked" id="tier-member-card">
         <p class="tier__lock-badge" id="tier-member-lock-badge">🔒 Disponible cuando se completen las 20 plazas fundadoras</p>
         <p class="eyebrow" id="tier-member-eyebrow">Desde enero 2027</p>
-        <h3>Miembrx</h3>
+        <h3>Socix</h3>
         <p class="tier__price" id="tier-member-price">22€ <small>/ mes</small></p>
         <div id="tier-member-notes" style="display:none">
           <p class="tier__price-note"><strong>Ahora es gratis:</strong> no se cobra nada hasta el 3 de enero de 2027.</p>
@@ -104,7 +104,7 @@
           <li>Tu lugar en la comunidad online, donde la conversación sigue cada día</li>
         </ul>
         <p class="tier__price-note" style="margin-top:16px">La cuota da acceso: los talleres facilitados por profesionales se pagan aparte, cada uno con su propia entrada.</p>
-        <button type="button" class="btn btn--ghost" id="apuntarme-miembro-btn" style="display:none;margin-top:20px;width:100%">Apúntate como miembrx</button>
+        <button type="button" class="btn btn--ghost" id="apuntarme-miembro-btn" style="display:none;margin-top:20px;width:100%">Apúntate como socix</button>
       </div>
     </div>
   </div>
@@ -219,7 +219,7 @@
 <section id="miembro-form-section" style="display:none">
   <div class="wrap" style="text-align:center">
     <p class="eyebrow">¿Te apuntas?</p>
-    <h2 style="margin-bottom:24px">Apúntate como miembrx</h2>
+    <h2 style="margin-bottom:24px">Apúntate como socix</h2>
     <p class="lede" style="margin:0 auto 24px">Cuéntanos quién eres antes de confirmar tu plaza.</p>
 
     <form id="miembro-form" class="form-full">
@@ -306,7 +306,7 @@
     </form>
     <p id="miembro-mensaje" class="form-message" style="display:none"></p>
 
-    <p style="margin-top:24px"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=fraccctal.contact@gmail.com&su=Quiero%20ser%20miembrx%20de%20Fraccctal" target="_blank" rel="noopener">¿Prefieres escribirnos directamente?</a></p>
+    <p style="margin-top:24px"><a href="https://mail.google.com/mail/?view=cm&fs=1&to=fraccctal.contact@gmail.com&su=Quiero%20ser%20socix%20de%20Fraccctal" target="_blank" rel="noopener">¿Prefieres escribirnos directamente?</a></p>
   </div>
 </section>
 
@@ -369,9 +369,9 @@
       document.getElementById("tier-founder-promo").style.display = "none";
       document.getElementById("tier-founder-cerrado").style.display = "block";
       // Cupo completo: la página pasa a hablar de la membresía general, que ya está abierta.
-      document.getElementById("tier-founder-cerrado").textContent = "El cupo de fundadorxs ya se completó. Gracias a quienes llegaron primero. Ahora puedes hacerte miembrx.";
+      document.getElementById("tier-founder-cerrado").textContent = "El cupo de fundadorxs ya se completó. Gracias a quienes llegaron primero. Ahora puedes hacerte socix.";
       document.getElementById("hero-lockup").textContent = "Membresía";
-      document.getElementById("hero-titulo").textContent = "Ya puedes hacerte miembrx";
+      document.getElementById("hero-titulo").textContent = "Ya puedes hacerte socix";
       document.getElementById("hero-lede").textContent = "La membresía es la forma de pertenecer a Fraccctal: acceso a los encuentros, a la comunidad y al club de lectura y el walking club. El cupo de fundadorxs ya se completó y la membresía general está abierta: gratis hasta el 3 de enero de 2027 y después 22 €/mes.";
       document.getElementById("tier-founder-eyebrow").textContent = "Cupo completo";
       document.getElementById("tier-member-eyebrow").textContent = "Abierta ahora";
@@ -497,9 +497,9 @@
         const data = await res.json();
 
         if (res.status === 409 && data.error === "cupo_completo") {
-          showMessage("El cupo de fundadorxs ya se completó. Recarga la página: ya puedes hacerte miembrx.", true);
+          showMessage("El cupo de fundadorxs ya se completó. Recarga la página: ya puedes hacerte socix.", true);
         } else if (data.error === "fundadora_baja") {
-          showMessage("Ya fuiste fundadora y te diste de baja: esa condición no se recupera. Cuando se abra la membresía general podrás entrar como miembrx. Si crees que es un error, escríbenos.", true);
+          showMessage("Ya fuiste fundadora y te diste de baja: esa condición no se recupera. Cuando se abra la membresía general podrás entrar como socix. Si crees que es un error, escríbenos.", true);
         } else if (data.error === "baja_reciente") {
           showMessage(`Te diste de baja hace poco. Podrás volver a darte de alta a partir del ${data.hasta_label}. Si crees que es un error, escríbenos.`, true);
         } else if (!res.ok) {

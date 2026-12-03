@@ -44,7 +44,7 @@ function reminderMembresiaGeneralHtml(nombre) {
   const saludo = nombre ? `Hola, ${nombre}:` : "Hola:";
   return `
     <p>${saludo}</p>
-    <p>Vimos que empezaste a hacerte miembrx de Fraccctal, pero el pago no llegó a completarse. A veces pasa: se cierra la pestaña, o el banco pide una confirmación que no llega a abrirse.</p>
+    <p>Vimos que empezaste a hacerte socix de Fraccctal, pero el pago no llegó a completarse. A veces pasa: se cierra la pestaña, o el banco pide una confirmación que no llega a abrirse.</p>
     <p>${hayPruebaDe20Dias()
       ? "Tienes 20 días de prueba gratis; después son 22 €/mes y puedes darte de baja cuando quieras. Incluye acceso a los encuentros, a la comunidad, al club de lectura y al walking club. Los encuentros son solo para la comunidad, y los talleres facilitados por profesionales se pagan aparte."
       : "No se cobra nada hasta el 3 de enero de 2027; desde entonces son 22 €/mes y puedes darte de baja cuando quieras. Incluye acceso a los encuentros, a la comunidad, al club de lectura y al walking club. A partir de enero, los encuentros son solo para la comunidad, y los talleres facilitados por profesionales se pagan aparte."}</p>
@@ -101,7 +101,7 @@ async function runFounderReminder(env) {
     const r = await sendEmail(RESEND_API_KEY, {
       kind: "recordatorio_fundadora",
       to: app.email,
-      subject: cupoCompleto ? "Ya puedes entrar a Fraccctal como miembrx" : "Tu lugar como fundadora sigue esperándote",
+      subject: cupoCompleto ? "Ya puedes entrar a Fraccctal como socix" : "Tu lugar como fundadora sigue esperándote",
       html: cupoCompleto ? reminderMiembroHtml(app.nombre) : reminderHtml(app.nombre),
     });
     if (r.ok) {

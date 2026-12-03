@@ -125,6 +125,22 @@ blockquote {
   border-color: var(--ink);
 }
 
+/* Botón "Entrar" (zona de socixs): separado del resto del menú. */
+.nav__entrar a {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 20px;
+  line-height: 1.2;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav__entrar a:hover,
+.nav__entrar a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
 .nav__toggle {
   display: none;
   background: none;
@@ -159,6 +175,7 @@ blockquote {
   .nav__links.is-open { display: flex; }
   .nav__links li { width: 100%; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .nav__links li:last-child { border-bottom: none; }
+  .nav__links li.nav__entrar { padding-top: 18px; }
 }
 
 /* ---------- Buttons ---------- */

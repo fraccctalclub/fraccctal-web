@@ -67,6 +67,13 @@
   to = "/encuentro-ver-de-oido.html"
   status = 200
 
+# Zona de socixs: el botón "Entrar" del menú. /entrar es la dirección corta
+# para correos e Instagram; la página sigue siendo preventa.html.
+[[redirects]]
+  from = "/entrar"
+  to = "/preventa.html"
+  status = 200
+
 # URL linda para el taller "Un yo seguro" (borrador, enero 2027).
 [[redirects]]
   from = "/encuentros/un-yo-seguro"

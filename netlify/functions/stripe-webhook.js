@@ -28,7 +28,7 @@ const NOTIFICACION_EMAIL = "fraccctal.contact@gmail.com";
 const CARTA_FUNDADORAS = `
   <p>Bienvenida a Fraccctal. Somos Irina y Nat, y estamos felices de que estés aquí: acabas de convertirte en una de las veinte fundadoras, y para nosotras eso significa muchísimo.</p>
   <p>Para que ya estés dentro de todo, te pedimos dos cosas que te llevan un minuto:</p>
-  <p><strong><a href="${DFOS_LINK}">Crea tu cuenta en el DFOS</a></strong>, nuestro espacio de comunidad online. Ahí también podrás comunicarte con el resto de miembros de la comunidad: hay distintos canales de conversación según el tema.</p>
+  <p><strong><a href="${DFOS_LINK}">Crea tu cuenta en el DFOS</a></strong>, nuestro espacio de comunidad online. Ahí también podrás comunicarte con el resto de socixs de la comunidad: hay distintos canales de conversación según el tema.</p>
   <p><strong><a href="${WHATSAPP_LINK}">Súmate al canal de difusión de WhatsApp</a></strong>, ahí vamos a avisar las novedades y fechas.</p>
   <p>Y ahora sí, te contamos un poco más.</p>
   <p>Hasta hace nada Fraccctal éramos dos personas hablando de lo que echábamos en falta en Madrid: un sitio al que ir sin tener que llegar con respuestas. Sin gurú, sin promesas de transformación, sin networking disfrazado de otra cosa. Lo que hay hoy: los encuentros, la gente, esta lista; existe porque unas cuantas dijisteis que sí cuando todavía no había nada que enseñar. Eso no se nos olvida y no se nos va a olvidar.</p>
@@ -51,17 +51,17 @@ const CARTA_FUNDADORAS = `
 function cartaMiembros() {
   const prueba = hayPruebaDe20Dias();
   return `
-  <p>Bienvenida a Fraccctal. Somos Irina y Nat, y estamos felices de que estés aquí: acabas de convertirte en miembro del club, y para nosotras eso significa muchísimo.</p>
+  <p>Bienvenida a Fraccctal. Somos Irina y Nat, y estamos felices de que estés aquí: acabas de convertirte en socix del club, y para nosotras eso significa muchísimo.</p>
   <p>Para que ya estés dentro de todo, te pedimos dos cosas que te llevan un minuto:</p>
-  <p><strong><a href="${DFOS_LINK}">Crea tu cuenta en el DFOS</a></strong>, nuestro espacio de comunidad online. Ahí también podrás comunicarte con el resto de miembros de la comunidad: hay distintos canales de conversación según el tema.</p>
+  <p><strong><a href="${DFOS_LINK}">Crea tu cuenta en el DFOS</a></strong>, nuestro espacio de comunidad online. Ahí también podrás comunicarte con el resto de socixs de la comunidad: hay distintos canales de conversación según el tema.</p>
   <p><strong><a href="${WHATSAPP_LINK}">Súmate al canal de difusión de WhatsApp</a></strong>, ahí vamos a avisar las novedades y fechas.</p>
   <p>Y ahora sí, te contamos un poco más.</p>
   <p>Hasta hace nada Fraccctal éramos dos personas hablando de lo que echábamos en falta en Madrid: un sitio al que ir sin tener que llegar con respuestas. Sin gurú, sin promesas de transformación, sin networking disfrazado de otra cosa. Lo que hay hoy: los encuentros, la gente, esta lista; existe porque unas cuantas dijeron que sí cuando todavía no había nada que enseñar, y ahora tú también has dicho que sí.</p>
-  <p>Ser miembro significa esto.</p>
+  <p>Ser socix significa esto.</p>
   <p>${prueba
     ? "Lo primero: tienes 20 días de prueba gratis, y cuando terminan tu cuota es de 22 € al mes. Te lo contamos desde el principio porque no queremos que te llegue ninguna sorpresa."
     : "Lo primero: hasta el 3 de enero de 2027 no pagas nada, y desde entonces tu cuota es de 22 € al mes. Te lo contamos ahora, con antelación, porque no queremos que en enero te llegue ninguna sorpresa."}</p>
-  <p>Lo segundo: tienes acceso a los encuentros y talleres de Fraccctal, y al club de lectura y al walking club. ${prueba ? "Los encuentros y talleres son solo para la comunidad: no los abrimos fuera de ella" : "Desde enero los encuentros y talleres son solo para la comunidad: ya no los abrimos fuera de ella"}, y solo pueden acceder las personas miembros. Los talleres facilitados por profesionales se pagan aparte: la cuota te da acceso, y cada taller tiene su propia entrada.</p>
+  <p>Lo segundo: tienes acceso a los encuentros y talleres de Fraccctal, y al club de lectura y al walking club. ${prueba ? "Los encuentros y talleres son solo para la comunidad: no los abrimos fuera de ella" : "Desde enero los encuentros y talleres son solo para la comunidad: ya no los abrimos fuera de ella"}, y solo pueden acceder lxs socixs. Los talleres facilitados por profesionales se pagan aparte: la cuota te da acceso, y cada taller tiene su propia entrada.</p>
   <p>Lo tercero: en DFOS, nuestro espacio de encuentro online, la conversación sigue cada día entre encuentro y encuentro. Es la forma más fácil de conocer a la gente y de proponer lo que te apetezca.</p>
   <p>Lo cuarto: tienes un 15% de descuento en tu primera sesión con nuestra terapeuta de cabecera, Yaneli García Ríos (puedes reservar escribiendo a yaneli.psicoterapia@gmail.com), y descuentos con el resto de nuestra red de terapeutas y talleristas.</p>
   <p>Lo quinto: la próxima vez que nos veamos te vamos a dar tu regalo de bienvenida, un merch solo para ti, en agradecimiento a tu apoyo.</p>

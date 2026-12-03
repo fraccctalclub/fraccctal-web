@@ -25,9 +25,8 @@
       <li><a href="encuentros.html">Encuentros</a></li>
       <li><a href="quienes-somos.html">Quiénes somos</a></li>
       <li><a href="membresia.html">Membresía</a></li>
-      <li><a href="preventa.html" aria-current="page">Para socixs</a></li>
       <li><a href="cartas.html">Cartas</a></li>
-      <li><a href="https://instagram.com/fraccctal" target="_blank" rel="noopener">Instagram</a></li>
+      <li class="nav__entrar"><a href="preventa.html" aria-current="page">Entrar</a></li>
     </ul>
   </div>
 </nav>
@@ -53,9 +52,9 @@
       <p id="login-mensaje" class="form-message" style="display:none"></p>
 
       <div id="hazte-miembrx" style="max-width:520px; margin:48px auto 0; background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px">
-        <p class="eyebrow" style="margin-bottom:8px">¿Todavía no eres miembrx?</p>
+        <p class="eyebrow" style="margin-bottom:8px">¿Todavía no eres socix?</p>
         <p style="margin:0 0 18px"><span id="hazte-miembrx-ventaja">Las socixs entran antes a la preventa de cada taller y forman parte de la comunidad.</span> La membresía está abierta<span id="hazte-miembrx-precio">: tienes un período de prueba de 20 días gratis y, después, cuesta 22 €/mes</span>.</p>
-        <a class="btn btn--primary" href="membresia.html">Hazte miembrx</a>
+        <a class="btn btn--primary" href="membresia.html">Hazte socix</a>
       </div>
     </div>
 
@@ -128,6 +127,7 @@
       <li><a href="proponer-taller.html">Propón un taller</a></li>
       <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=fraccctal.contact@gmail.com" target="_blank" rel="noopener">Contacto</a></li>
       <li><a href="https://whatsapp.com/channel/0029Vb7tjMwGufIxndnWvc2J" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a href="https://instagram.com/fraccctal" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
   </div>
   <div class="footer__bottom">
@@ -252,7 +252,7 @@
     mensaje.style.display = "block";
     if (error?.message === "no_es_socia") {
       mensaje.className = "form-message form-message--error";
-      mensaje.innerHTML = 'No encontramos ninguna membresía activa con ese email. Si ya pagaste, escríbenos a fraccctal.contact@gmail.com. Si todavía no eres miembrx, puedes <a href="membresia.html">hacerte miembrx aquí</a>.';
+      mensaje.innerHTML = 'No encontramos ninguna membresía activa con ese email. Si ya pagaste, escríbenos a fraccctal.contact@gmail.com. Si todavía no eres socix, puedes <a href="membresia.html">hacerte socix aquí</a>.';
     } else if (error) {
       mensaje.className = "form-message form-message--error";
       mensaje.textContent = "No pudimos enviar el enlace. Inténtalo de nuevo.";

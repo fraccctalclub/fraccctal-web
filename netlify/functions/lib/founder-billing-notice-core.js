@@ -46,9 +46,9 @@ function avisoMiembroHtml(nombre) {
   const saludo = nombre ? `Hola, ${esc(nombre)}:` : "Hola:";
   return `
     <p>${saludo}</p>
-    <p>Te escribimos, como te contamos al apuntarte, para avisarte de que el 3 de enero empieza tu cuota de miembro. Hasta hoy no has pagado nada, y no tienes que hacer nada para seguir: ese día se cobrarán 22 € a la tarjeta con la que te apuntaste, y después 22 € cada mes.</p>
+    <p>Te escribimos, como te contamos al apuntarte, para avisarte de que el 3 de enero empieza tu cuota de socix. Hasta hoy no has pagado nada, y no tienes que hacer nada para seguir: ese día se cobrarán 22 € a la tarjeta con la que te apuntaste, y después 22 € cada mes.</p>
     <p>Con tu membresía tienes acceso a los encuentros y talleres de Fraccctal, al club de lectura y al walking club, descuentos con nuestra red de terapeutas y talleristas, y tu lugar en la comunidad online.</p>
-    <p>Una cosa que preferimos decirte claro: a partir de enero, los encuentros y talleres de Fraccctal son solo para la comunidad. Solo pueden acceder las personas miembros. Si te das de baja a partir de hoy, no podrás volver a darte de alta ni apuntarte a ningún encuentro o taller, ni siquiera a uno suelto, hasta que pasen dos meses desde que termine tu membresía.</p>
+    <p>Una cosa que preferimos decirte claro: a partir de enero, los encuentros y talleres de Fraccctal son solo para la comunidad. Solo pueden acceder lxs socixs. Si te das de baja a partir de hoy, no podrás volver a darte de alta ni apuntarte a ningún encuentro o taller, ni siquiera a uno suelto, hasta que pasen dos meses desde que termine tu membresía.</p>
     <p>Ten en cuenta también que los talleres facilitados por profesionales se pagan aparte: la cuota te da acceso, y cada taller tiene su propia entrada, con su precio.</p>
     <p>Si prefieres no continuar, puedes darte de baja tú misma, sin dar explicaciones, desde <a href="${ESPACIO_SOCIXS_URL}">tu espacio de socixs</a> (entras con tu email y pulsas "Darme de baja").</p>
     <p>Gracias por estar. Si tienes cualquier duda, responde a este correo: nos llega directamente a Irina y a Nat.</p>
@@ -65,7 +65,7 @@ const GRUPOS = [
     cuenta: "members",
     solicitudes: "member_applications",
     kind: "aviso_cobro_miembro",
-    asunto: "Tu cuota de miembro empieza el 3 de enero",
+    asunto: "Tu cuota de socix empieza el 3 de enero",
     html: avisoMiembroHtml,
   },
 ];
