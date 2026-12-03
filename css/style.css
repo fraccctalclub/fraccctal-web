@@ -1249,3 +1249,7 @@ footer a:hover { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .testimonios__pila .frase { transition: none; }
 }
+
+/* Zona de socixs: tutorial del DFOS dentro de una ventana */
+.ventana--tutorial { margin: 16px 0 0; max-width: 680px; }
+.ventana--tutorial video { display: block; width: 100%; height: auto; background: #111; }
