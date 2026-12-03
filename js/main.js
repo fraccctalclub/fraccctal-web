@@ -238,3 +238,53 @@ async function injectEventSchema() {
 }
 
 document.addEventListener("DOMContentLoaded", initNav);
+
+// Vídeo resumen: la portada lleva su propio botón; al pulsarlo se muestran los
+// controles nativos y suena. preload="none": no se descarga hasta entonces.
+function initVideosResumen() {
+  document.querySelectorAll(".video-resumen").forEach((box) => {
+    const video = box.querySelector("video");
+    const boton = box.querySelector(".video-resumen__play");
+    if (!video || !boton) return;
+    boton.addEventListener("click", () => {
+      box.classList.add("is-playing");
+      video.controls = true;
+      video.play().catch(() => {});
+      if (typeof umami !== "undefined") umami.track("video_resumen", { video: video.currentSrc.split("/").pop() });
+    });
+  });
+}
+document.addEventListener("DOMContentLoaded", initVideosResumen);
+
+// Pila de fotos: la de arriba sale cada 3,2 s y pasa al fondo. Solo se mueve
+// mientras se ve en pantalla, y nunca si la persona pidió reducir el movimiento.
+function initFotosPila() {
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".fotos-pila").forEach((pila) => {
+    const fotos = [...pila.querySelectorAll("img")];
+    if (!fotos.length) return;
+    let orden = fotos.map((_, i) => i);
+    const pintar = () => orden.forEach((f, pos) => { fotos[f].dataset.pos = pos; });
+    pintar();
+    if (quieto || fotos.length < 2) return;
+
+    let timer = null;
+    const paso = () => {
+      const arriba = fotos[orden[0]];
+      arriba.classList.add("sale");
+      setTimeout(() => {
+        arriba.classList.remove("sale");
+        orden = orden.slice(1).concat(orden[0]);
+        pintar();
+      }, 700);
+    };
+    const visible = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (e.isIntersecting && !timer) timer = setInterval(paso, 3200);
+        if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+      });
+    });
+    visible.observe(pila);
+  });
+}
+document.addEventListener("DOMContentLoaded", initFotosPila);
