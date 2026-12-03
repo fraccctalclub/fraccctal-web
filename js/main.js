@@ -160,6 +160,7 @@ function renderMisEntradas(containerId, entradas) {
   };
   const tipo = (t) => {
     if (t.invitadx) return "Te reservaron plaza en un pack amigxs";
+    if (t.tier === "organizacion") return "Organizadoras";
     const nombre = { early: "Early bird", general: "General", amigxs: "Pack amigxs" }[t.tier] || "Entrada";
     return `${nombre} · ${t.plazas} ${t.plazas === 1 ? "plaza" : "plazas"}`;
   };

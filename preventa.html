@@ -212,7 +212,9 @@
         headers: { Authorization: `Bearer ${session.access_token}` },
       });
       if (!res.ok) throw new Error(res.status);
-      const { entradas } = await res.json();
+      let { entradas, organizadora } = await res.json();
+      // Las organizadoras están en todos los encuentros.
+      if (organizadora) entradas = FRACCCTAL_EVENTS.map((e) => ({ event_id: e.id, tier: "organizacion", plazas: 1, invitadx: false }));
       renderMisEntradas("mis-entradas-lista", entradas);
       renderFounderEvents("founder-events", (entradas || []).map((t) => t.event_id));
     } catch {

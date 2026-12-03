@@ -12,11 +12,18 @@
 //   - Stripe, cobros viejos de Un Cuerpo Expresivo y Una Voz Posible (antes de
 //     que existiera event_tickets). Se reconocen por la descripción del cobro.
 //
-// Responde { entradas: [{ event_id, tier, plazas, invitadx }] }. Los datos del
+// Responde { entradas: [{ event_id, tier, plazas, invitadx }] }, o
+// { organizadora: true } para las cuentas de ORGANIZADORAS. Los datos del
 // encuentro (título, fecha, lugar, ficha) los pone la página con js/events.js.
 //
 // Variables de entorno: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
 // STRIPE_SECRET_KEY (opcional: sin ella no salen los encuentros viejos).
+
+// Cuentas de la organización: tienen acceso permanente a la zona de socixs
+// (fila en members con counts_as_socia = false, que no cuenta como socia en
+// Notion ni Brevo ni recibe avisos de cobro) y figuran en todos los
+// encuentros. La página rellena sus entradas con el catálogo completo.
+const ORGANIZADORAS = ["fraccctal.contact@gmail.com"];
 
 // Cobros de Stripe anteriores a esta fecha = ventas de antes de event_tickets.
 const STRIPE_VIEJOS_HASTA = Date.parse("2026-07-15T00:00:00+02:00") / 1000;
@@ -106,6 +113,7 @@ exports.handler = async (event) => {
 
   const email = await emailDeSesion(event.headers.authorization || event.headers.Authorization, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
   if (!email) return json(401, { error: "Sesión no válida" });
+  if (ORGANIZADORAS.includes(email)) return json(200, { entradas: [], organizadora: true });
 
   try {
     const [nuevas, viejas] = await Promise.all([
