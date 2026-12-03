@@ -189,6 +189,7 @@ const FRACCCTAL_EVENTS = [
     ticketsUrl: "",
     flyer: "/assets/img/flyer-una-voz-posible.jpg",
     flyerThumb: "/assets/img/flyer-una-voz-posible-thumb.jpg",
+    detailUrl: "/encuentros/una-voz-posible",
     lumaUrl: "https://luma.com/2m5uw339",
     status: "cerrado",
   },

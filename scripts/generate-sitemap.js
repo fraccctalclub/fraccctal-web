@@ -30,6 +30,7 @@ const PAGINAS = [
 // bonita (ver redirects en netlify.toml).
 const FICHAS = {
   "/encuentros/un-cuerpo-expresivo": "encuentro-un-cuerpo-expresivo.html",
+  "/encuentros/una-voz-posible": "encuentro-una-voz-posible.html",
   "/encuentros/una-vida-de-fantasia": "encuentro-una-vida-de-fantasia.html",
   "/encuentros/la-erotica-del-buentrato": "encuentro-la-erotica-del-buentrato.html",
   "/encuentros/lo-que-el-hambre-sabe": "encuentro-lo-que-el-hambre-sabe.html",
