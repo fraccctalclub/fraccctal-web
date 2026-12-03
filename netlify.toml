@@ -43,6 +43,12 @@
   to = "/encuentros/una-vida-de-fantasia"
   status = 301
 
+# URL linda para el taller "Un Cuerpo Expresivo" (30 may 2026, ficha de encuentro pasado).
+[[redirects]]
+  from = "/encuentros/un-cuerpo-expresivo"
+  to = "/encuentro-un-cuerpo-expresivo.html"
+  status = 200
+
 # URL linda para el taller "Una vida de fantasía".
 [[redirects]]
   from = "/encuentros/una-vida-de-fantasia"

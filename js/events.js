@@ -187,6 +187,8 @@ const FRACCCTAL_EVENTS = [
     description:
       "Exploración vocal desde la escucha, no desde el rendimiento. Tres horas para acercarte a tu voz a través de la respiración, la vibración y la resonancia.",
     ticketsUrl: "",
+    flyer: "/assets/img/flyer-una-voz-posible.jpg",
+    flyerThumb: "/assets/img/flyer-una-voz-posible-thumb.jpg",
     lumaUrl: "https://luma.com/2m5uw339",
     status: "cerrado",
   },
@@ -204,6 +206,9 @@ const FRACCCTAL_EVENTS = [
     description:
       "Taller de práctica escénica para bajar el volumen del discurso y subir el del cuerpo. Sin terapia, sin interpretación, sin prisa.",
     ticketsUrl: "",
+    flyer: "/assets/img/flyer-un-cuerpo-expresivo.jpg",
+    flyerThumb: "/assets/img/flyer-un-cuerpo-expresivo-thumb.jpg",
+    detailUrl: "/encuentros/un-cuerpo-expresivo",
     lumaUrl: "https://luma.com/bava5lug",
     status: "cerrado",
   },
