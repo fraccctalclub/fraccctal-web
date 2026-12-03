@@ -11,6 +11,8 @@
   --line: rgba(23, 22, 15, 0.14);
   --accent-yellow: #E7B93D;
   --accent-blue: #AFCBD3;
+  /* Rotulador: cinta, subrayados y pegatina */
+  --rotulador: #FF9660;
   --max: 1120px;
 
   --serif: 'Newsreader', Georgia, serif;
@@ -1062,7 +1064,7 @@ footer a:hover { opacity: 1; }
   padding: 8px 12px;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  background: #F4E85B;
+  background: var(--rotulador);
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 700;
@@ -1096,7 +1098,7 @@ footer a:hover { opacity: 1; }
   overflow: hidden;
   border-top: 2px solid var(--ink);
   border-bottom: 2px solid var(--ink);
-  background: #F4E85B;
+  background: var(--rotulador);
   transform: rotate(-1.2deg);
 }
 .cinta__pista {
@@ -1123,7 +1125,7 @@ footer a:hover { opacity: 1; }
 /* ---------- Subrayado de rotulador amarillo ---------- */
 .subrayado {
   padding: 0 0.08em;
-  background-image: linear-gradient(100deg, rgba(244, 232, 91, 0) 0.5%, #F4E85B 2.5%, #F4E85B 96%, rgba(244, 232, 91, 0.3) 99%);
+  background-image: linear-gradient(100deg, transparent 0.5%, var(--rotulador) 2.5%, var(--rotulador) 96%, transparent 99%);
   background-repeat: no-repeat;
   background-position: 0 88%;
   background-size: 100% 0.5em;
