@@ -416,6 +416,151 @@ section { padding: 96px 0; }
 
 .event-card--closed { opacity: 0.55; }
 
+/* ---------- Mis entradas (zona de socixs) ---------- */
+
+.mis-entradas {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 48px;
+}
+
+.mis-entradas__titulo {
+  font-size: 1.15rem;
+  margin: 20px 0 14px;
+}
+
+.mis-entradas__vacio { margin: 8px 0 0; color: var(--ink-soft); }
+
+/* Cada entrada parece una entrada de papel: talón con la fecha, línea
+   perforada y muescas a los lados. */
+.entradas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+}
+
+.entrada {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.entrada__talon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 10px;
+  background: var(--rotulador);
+  border-right: 2px dashed var(--ink);
+  border-radius: 10px 0 0 10px;
+}
+
+.entrada__talon img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  transform: rotate(-4deg);
+}
+
+.entrada__dia {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.7rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.entrada__dia span {
+  display: block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  margin-top: 4px;
+}
+
+/* Muescas de la perforación, arriba y abajo. */
+.entrada::before,
+.entrada::after {
+  content: "";
+  position: absolute;
+  left: 103px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--ink);
+}
+.entrada::before { top: -9px; clip-path: inset(50% 0 0 0); }
+.entrada::after { bottom: -9px; clip-path: inset(0 0 50% 0); }
+
+.entrada__cuerpo { padding: 16px 20px; min-width: 0; }
+.entrada__cuerpo h4 { margin: 0 0 6px; font-size: 1.05rem; line-height: 1.3; }
+.entrada__cuerpo h4 a { color: inherit; text-decoration: none; }
+.entrada__cuerpo h4 a:hover { text-decoration: underline; }
+.entrada__cuerpo p { margin: 0 0 4px; font-size: 0.92rem; }
+.entrada__donde { color: var(--ink-soft); }
+.entrada__tipo {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 8px !important;
+}
+
+@media (max-width: 520px) {
+  .mis-entradas { padding: 22px 18px; }
+  .entrada { grid-template-columns: 84px 1fr; }
+  .entrada__talon img { width: 48px; height: 48px; }
+  .entrada::before, .entrada::after { left: 75px; }
+  .entrada__cuerpo { padding: 14px 14px; }
+}
+
+.asistidos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  max-width: 660px;
+  gap: 12px;
+}
+
+.asistidos a {
+  display: grid;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.asistidos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.asistidos a:hover img { transform: rotate(-2deg) scale(1.03); }
+.asistidos a:hover .asistidos__titulo { text-decoration: underline; }
+.asistidos__fecha { color: var(--ink-soft); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
 /* ---------- Cartas ---------- */
 
 .cartas-grid {

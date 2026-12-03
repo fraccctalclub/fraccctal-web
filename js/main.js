@@ -91,7 +91,7 @@ function pastCardHTML(event) {
   `;
 }
 
-function founderCardHTML(event) {
+function founderCardHTML(event, yaTieneEntrada) {
   const metaParts = [event.venue, event.city].filter(Boolean);
   const hasFounderPrice = Boolean(event.founderPrice);
   const priceLine = hasFounderPrice
@@ -101,7 +101,9 @@ function founderCardHTML(event) {
   const isExternalFounderLink = hasFounderLink && event.founderTicketsUrl.startsWith("http");
   const founderAttrs = isExternalFounderLink ? ' target="_blank" rel="noopener"' : "";
   const founderLabel = hasFounderPrice ? "Reservar con precio fundadora" : "Ver entradas";
-  const action = hasFounderLink
+  const action = yaTieneEntrada
+    ? `<a class="btn btn--ghost" href="#mis-entradas">Ya tienes entrada</a>`
+    : hasFounderLink
     ? `<a class="btn btn--primary" href="${event.founderTicketsUrl}"${founderAttrs}>${founderLabel}</a>`
     : `<span class="btn btn--disabled">Preventa próximamente</span>`;
   return `
@@ -119,13 +121,90 @@ function founderCardHTML(event) {
   `;
 }
 
-function renderFounderEvents(containerId) {
+// conEntrada: ids de encuentros para los que la socix ya tiene entrada (llega
+// después, con "Mis entradas"); en esas tarjetas el botón dice "Ya tienes entrada".
+function renderFounderEvents(containerId, conEntrada = []) {
   const el = document.getElementById(containerId);
   if (!el || typeof FRACCCTAL_EVENTS === "undefined") return;
   const upcoming = FRACCCTAL_EVENTS.filter((e) => e.status !== "cerrado");
   el.innerHTML = upcoming.length
-    ? upcoming.map(founderCardHTML).join("")
+    ? upcoming.map((e) => founderCardHTML(e, conEntrada.includes(e.id))).join("")
     : `<p>Todavía no hay encuentros abiertos para preventa.</p>`;
+}
+
+// "Mis entradas" de la zona de socixs: recibe lo que devuelve la función
+// my-tickets ({ event_id, tier, plazas, invitadx }) y lo cruza con el catálogo
+// de encuentros. Arriba, los próximos (con fecha, hora y lugar); abajo, a los
+// que ya fue.
+function renderMisEntradas(containerId, entradas) {
+  const el = document.getElementById(containerId);
+  if (!el || typeof fraccctalEvento !== "function") return;
+
+  const conEvento = (entradas || [])
+    .map((t) => ({ ...t, ev: fraccctalEvento(t.event_id) }))
+    .filter((t) => t.ev);
+  const proximas = conEvento
+    .filter((t) => t.ev.status !== "cerrado")
+    .sort((a, b) => (a.ev.dateSort < b.ev.dateSort ? -1 : 1));
+  const pasadas = conEvento
+    .filter((t) => t.ev.status === "cerrado")
+    .sort((a, b) => (a.ev.dateSort < b.ev.dateSort ? 1 : -1));
+
+  const tz = { timeZone: "Europe/Madrid" };
+  const cuando = (ev) => {
+    if (!ev.startsAt) return ev.dateSort ? new Date(`${ev.dateSort}T12:00:00`).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", ...tz }) : "";
+    const d = new Date(ev.startsAt);
+    const dia = d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", ...tz });
+    const hora = d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit", ...tz });
+    return `${dia.charAt(0).toUpperCase()}${dia.slice(1)} · ${hora} h`;
+  };
+  const tipo = (t) => {
+    if (t.invitadx) return "Te reservaron plaza en un pack amigxs";
+    const nombre = { early: "Early bird", general: "General", amigxs: "Pack amigxs" }[t.tier] || "Entrada";
+    return `${nombre} · ${t.plazas} ${t.plazas === 1 ? "plaza" : "plazas"}`;
+  };
+  const donde = (ev) => {
+    if (!ev.venue) return `<p class="entrada__donde">El lugar se avisa en el DFOS y por correo.</p>`;
+    const sitio = [ev.venue, ev.address].filter(Boolean).join(" · ");
+    const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([ev.venue, ev.address || ev.city].filter(Boolean).join(", "))}`;
+    return `<p class="entrada__donde">${sitio} · <a href="${mapa}" target="_blank" rel="noopener">Cómo llegar</a></p>`;
+  };
+
+  const proximasHTML = proximas.length
+    ? `<ul class="entradas">${proximas
+        .map(
+          (t) => `
+        <li class="entrada">
+          <div class="entrada__talon">
+            ${t.ev.flyerThumb || t.ev.flyer ? `<img src="${t.ev.flyerThumb || t.ev.flyer}" alt="" loading="lazy">` : ""}
+            <span class="entrada__dia">${t.ev.dateLabel}<span>${t.ev.dateMonth}</span></span>
+          </div>
+          <div class="entrada__cuerpo">
+            <h4><a href="${t.ev.detailUrl}">${t.ev.title}</a></h4>
+            <p class="entrada__cuando">${cuando(t.ev)}</p>
+            ${donde(t.ev)}
+            <p class="entrada__tipo">${tipo(t)}</p>
+          </div>
+        </li>`
+        )
+        .join("")}</ul>`
+    : `<p class="mis-entradas__vacio">Todavía no tienes entrada para ningún próximo encuentro.</p>`;
+
+  const pasadasHTML = pasadas.length
+    ? `<h3 class="mis-entradas__titulo">Encuentros a los que asististe</h3>
+       <ul class="asistidos">${pasadas
+         .map(
+           (t) => `
+         <li><a href="${t.ev.detailUrl}">
+           ${t.ev.flyerThumb || t.ev.flyer ? `<img src="${t.ev.flyerThumb || t.ev.flyer}" alt="" loading="lazy">` : ""}
+           <span class="asistidos__titulo">${t.ev.title}</span>
+           <span class="asistidos__fecha">${t.ev.dateLabel} ${t.ev.dateMonth.toLowerCase()}</span>
+         </a></li>`
+         )
+         .join("")}</ul>`
+    : "";
+
+  el.innerHTML = `<h3 class="mis-entradas__titulo">Tus próximos encuentros</h3>${proximasHTML}${pasadasHTML}`;
 }
 
 function renderFeaturedEvent(containerId) {

@@ -11,6 +11,8 @@
  *   dateSort     fecha ISO "AAAA-MM-DD" (se usa solo para ordenar, no se muestra)
  *   venue        nombre del espacio (déjalo como "" si quieres reservar la ubicación
  *                exacta para el DFOS y no mostrarla en la web)
+ *   address      dirección del espacio (opcional). Se muestra en "Mis entradas" de la
+ *                zona de socixs, con un enlace a Google Maps, a quien tiene entrada.
  *   flyer        ruta al flyer del encuentro (ej. "/assets/img/flyer-xxx.webp"), se
  *                muestra en miniatura junto a la fecha en las tarjetas. Déjalo como ""
  *                si todavía no hay flyer.
@@ -103,6 +105,7 @@ const FRACCCTAL_EVENTS = [
     dateMonth: "DIC",
     dateSort: "2026-12-17",
     venue: "Frecuencia",
+    address: "C. de Lagasca, 103, local derecha, 28006 Madrid (metro Núñez de Balboa)",
     flyer: "/assets/img/flyer-ver-de-oido.webp?v=2",
     flyerThumb: "/assets/img/flyer-ver-de-oido-thumb.webp?v=2",
     city: "Madrid",

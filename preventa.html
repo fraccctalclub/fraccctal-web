@@ -84,6 +84,14 @@
         </figure>
       </div>
 
+      <!-- Mis entradas: lo rellena renderMisEntradas (js/main.js) con lo que
+           devuelve netlify/functions/my-tickets.js. -->
+      <div id="mis-entradas" class="mis-entradas">
+        <p class="eyebrow" style="margin-bottom:4px">Mis entradas</p>
+        <div id="mis-entradas-lista" aria-live="polite"><p class="mis-entradas__vacio">Buscando tus entradas…</p></div>
+        <p style="margin:28px 0 0"><a href="/encuentros" class="btn btn--primary">Ver próximos encuentros</a></p>
+      </div>
+
       <div class="events" id="founder-events"></div>
 
       <div id="tu-membresia" style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-top:48px">
@@ -194,6 +202,24 @@
     document.getElementById("hazte-miembrx-precio").textContent = ": gratis hasta el 3 de enero de 2027 y, desde entonces, 22 €/mes";
   }
 
+  // Entradas de quien ha entrado. El servidor saca el email de la sesión, no
+  // de algo que mande la página.
+  async function cargarMisEntradas(session) {
+    const lista = document.getElementById("mis-entradas-lista");
+    try {
+      const res = await fetch("/.netlify/functions/my-tickets", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${session.access_token}` },
+      });
+      if (!res.ok) throw new Error(res.status);
+      const { entradas } = await res.json();
+      renderMisEntradas("mis-entradas-lista", entradas);
+      renderFounderEvents("founder-events", (entradas || []).map((t) => t.event_id));
+    } catch {
+      lista.innerHTML = '<p class="mis-entradas__vacio">No pudimos cargar tus entradas ahora mismo. Prueba a recargar la página en un rato.</p>';
+    }
+  }
+
   async function render() {
     loadingMensaje.style.display = "none";
     noMembershipMensaje.style.display = "none";
@@ -233,6 +259,7 @@
       founderContent.style.display = "block";
       document.getElementById("user-email").textContent = session.user.email;
       renderFounderEvents("founder-events");
+      cargarMisEntradas(session);
 
       // Primera entrada tras pagar el alta de socia: se mide el registro.
       consentListo.then(() => {
