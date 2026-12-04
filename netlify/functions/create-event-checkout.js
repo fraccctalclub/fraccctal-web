@@ -373,26 +373,26 @@ exports.handler = async (event) => {
     params.set("custom_fields[0][text][minimum_length]", "1");
     params.set("custom_fields[0][text][maximum_length]", "250");
   }
+  // Índice del siguiente campo personalizado: depende de cuántos lleve ya la
+  // sesión (alergias solo en algunos encuentros). Stripe admite 3 como máximo.
+  const siguienteCampo = () => [...params.keys()].filter((k) => /^custom_fields\[\d+\]\[key\]$/.test(k)).length;
   // Pack amigxs: nombre y email de la segunda persona, para tenerla en la base
-  // de datos. (Stripe admite 3 campos personalizados: alergias + estos dos.)
+  // de datos.
   if (eventConfig.pideAcompanante && tier === "amigxs") {
-    params.set("custom_fields[1][key]", "amigx_nombre");
-    params.set("custom_fields[1][label][type]", "custom");
-    params.set("custom_fields[1][label][custom]", "Nombre y apellido de tu amigx");
-    params.set("custom_fields[1][type]", "text");
-    params.set("custom_fields[1][optional]", "false");
-    params.set("custom_fields[2][key]", "amigx_email");
-    params.set("custom_fields[2][label][type]", "custom");
-    params.set("custom_fields[2][label][custom]", "Email de tu amigx");
-    params.set("custom_fields[2][type]", "text");
-    params.set("custom_fields[2][optional]", "false");
+    for (const [key, etiqueta] of [["amigx_nombre", "Nombre y apellido de tu amigx"], ["amigx_email", "Email de tu amigx"]]) {
+      const i = siguienteCampo();
+      params.set(`custom_fields[${i}][key]`, key);
+      params.set(`custom_fields[${i}][label][type]`, "custom");
+      params.set(`custom_fields[${i}][label][custom]`, etiqueta);
+      params.set(`custom_fields[${i}][type]`, "text");
+      params.set(`custom_fields[${i}][optional]`, "false");
+    }
   }
   // Casilla de dificultad auditiva / apoyo para participar: se marca en la
-  // metadata y se pregunta qué necesita (el índice del campo depende de cuántos
-  // campos personalizados lleve ya la sesión).
+  // metadata y se pregunta qué necesita.
   if (eventConfig.pideAccesibilidad && body.necesita_apoyo === true) {
     params.set("metadata[necesita_apoyo]", "true");
-    const i = [...params.keys()].filter((k) => /^custom_fields\[\d+\]\[key\]$/.test(k)).length;
+    const i = siguienteCampo();
     params.set(`custom_fields[${i}][key]`, "apoyo");
     params.set(`custom_fields[${i}][label][type]`, "custom");
     params.set(`custom_fields[${i}][label][custom]`, "¿Qué necesitas para participar con comodidad?");

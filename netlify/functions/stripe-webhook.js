@@ -138,7 +138,7 @@ const EVENT_EMAIL_CONTENT = {
     // Sin capacityWord a propósito: este taller no dice cuántas plazas hay.
     queTraer:
       "Auriculares, si quieres. No hace falta saber de música: solo curiosidad, ganas de escuchar y disposición para experimentar.",
-    precios: { early: "16€ (early bird)", general: "19€" },
+    precios: { early: "16€ (early bird)", general: "19€", amigxs: "35€ (amigxs, 2 entradas)" },
     pageUrl: "https://fraccctal.com/encuentros/ver-de-oido",
   },
 };

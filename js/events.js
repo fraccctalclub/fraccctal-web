@@ -109,7 +109,7 @@ const FRACCCTAL_EVENTS = [
     flyer: "/assets/img/flyer-ver-de-oido.webp?v=2",
     flyerThumb: "/assets/img/flyer-ver-de-oido-thumb.webp?v=2",
     city: "Madrid",
-    price: "Early bird agotado · General 19€",
+    price: "Early bird agotado · General 19€ · Pack amigxs 35€ (2 entradas)",
     founderPrice: "",
     founderTicketsUrl: "/encuentros/ver-de-oido",
     tag: ["placer", "conocimiento"],
@@ -125,6 +125,7 @@ const FRACCCTAL_EVENTS = [
     offers: [
       { tier: "early", name: "Early bird", price: 16 },
       { tier: "general", name: "General", price: 19 },
+      { tier: "amigxs", name: "Pack amigxs (2 entradas)", price: 35 },
     ],
     status: "abierto",
   },

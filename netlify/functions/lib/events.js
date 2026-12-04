@@ -71,7 +71,11 @@ const EVENTS = {
     tiers: {
       early: { price: "price_1UazuKCYD2PjyybiwJdYm4Up", cap: 4, seats: 1 }, // 16 €
       general: { price: "price_1UazuLCYD2PjyybicyBsWjWv", cap: 25, seats: 1 }, // 19 € (el tope real lo pone roomCap)
+      // 35 €, una compra = 2 plazas; desde el 4 dic 2026. Sin códigos de descuento.
+      amigxs: { price: "price_1UiwHyCYD2PjyybiH01ZsjRh", cap: 12, seats: 2, sinCodigos: true },
     },
+    // Pack amigxs: el checkout pide nombre y email de la segunda persona.
+    pideAcompanante: true,
     // La ficha tiene una casilla de "dificultad auditiva o apoyo para participar":
     // si se marca, el checkout pregunta qué necesita la persona.
     pideAccesibilidad: true,
