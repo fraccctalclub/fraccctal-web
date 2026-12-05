@@ -339,12 +339,22 @@ function initVideosResumen() {
 }
 document.addEventListener("DOMContentLoaded", initVideosResumen);
 
+// Clips en bucle dentro de la pila de fotos: con movimiento reducido se quedan quietos en el póster.
+function initVideosGif() {
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".fotos-pila video").forEach((v) => {
+    v.removeAttribute("autoplay");
+    v.pause();
+  });
+}
+document.addEventListener("DOMContentLoaded", initVideosGif);
+
 // Pila de fotos: la de arriba sale cada 3,2 s y pasa al fondo. Solo se mueve
 // mientras se ve en pantalla, y nunca si la persona pidió reducir el movimiento.
 function initFotosPila() {
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll(".fotos-pila").forEach((pila) => {
-    const fotos = [...pila.querySelectorAll("img")];
+    const fotos = [...pila.querySelectorAll("img, video")];
     if (!fotos.length) return;
     let orden = fotos.map((_, i) => i);
     const pintar = () => orden.forEach((f, pos) => { fotos[f].dataset.pos = pos; });

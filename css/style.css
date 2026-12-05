@@ -1132,7 +1132,8 @@ footer a:hover { opacity: 1; }
   margin: 0 auto;
   aspect-ratio: 4 / 5;
 }
-.fotos-pila img {
+.fotos-pila img,
+.fotos-pila video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1145,16 +1146,22 @@ footer a:hover { opacity: 1; }
   opacity: 0;
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.9s ease;
 }
-.fotos-pila img[data-pos="0"] { opacity: 1; z-index: 3; transform: rotate(-2deg); }
-.fotos-pila img[data-pos="1"] { opacity: 1; z-index: 2; transform: rotate(4deg) translate(10px, 6px); }
-.fotos-pila img[data-pos="2"] { opacity: 1; z-index: 1; transform: rotate(-7deg) translate(-12px, 10px); }
-.fotos-pila img.sale { opacity: 0; z-index: 4; transform: rotate(-16deg) translate(-70%, -4%); }
+.fotos-pila img[data-pos="0"], .fotos-pila video[data-pos="0"] { opacity: 1; z-index: 3; transform: rotate(-2deg); }
+.fotos-pila img[data-pos="1"], .fotos-pila video[data-pos="1"] { opacity: 1; z-index: 2; transform: rotate(4deg) translate(10px, 6px); }
+.fotos-pila img[data-pos="2"], .fotos-pila video[data-pos="2"] { opacity: 1; z-index: 1; transform: rotate(-7deg) translate(-12px, 10px); }
+.fotos-pila img.sale, .fotos-pila video.sale { opacity: 0; z-index: 4; transform: rotate(-16deg) translate(-70%, -4%); }
 /* Variante para fotos apaisadas (3:2) */
 .fotos-pila--apaisada {
   max-width: 340px;
   aspect-ratio: 3 / 2;
 }
 .como-fue__grid > .como-fue__centro { align-self: center; }
+/* Variante cuadrada (Una Voz Posible): fotos y un clip en bucle, sin sonido */
+.fotos-pila--cuadrada {
+  max-width: 300px;
+  aspect-ratio: 1;
+}
+.ventana--fotos.ventana--cuadrada { max-width: 380px; }
 .fotos-pila__pie {
   margin: 26px 0 0;
   text-align: center;
@@ -1162,7 +1169,7 @@ footer a:hover { opacity: 1; }
   color: var(--ink-soft);
 }
 @media (prefers-reduced-motion: reduce) {
-  .fotos-pila img { transition: none; }
+  .fotos-pila img, .fotos-pila video { transition: none; }
 }
 
 /* ---------- Ventana tipo escritorio viejo (home y "Cómo fue") ---------- */

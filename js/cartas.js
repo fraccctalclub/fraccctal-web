@@ -62,7 +62,7 @@ async function renderCartasList(containerId) {
       (c) => `
     <a class="carta-card" href="/cartas/${encodeURIComponent(c.slug)}">
       <p class="carta-card__date">${formatFecha(c.published_at)}</p>
-      <h3>${escapeHtml(c.title)}</h3>
+      <h3><span class="subrayado">${escapeHtml(c.title)}</span></h3>
       <p>${escapeHtml(c.excerpt)}</p>
     </a>`
     )
