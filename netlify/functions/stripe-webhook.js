@@ -137,7 +137,7 @@ const EVENT_EMAIL_CONTENT = {
     venueLabel: "Frecuencia · Madrid (C. de Lagasca, 103, local derecha, 28006 Madrid, metro Núñez de Balboa)",
     // Sin capacityWord a propósito: este taller no dice cuántas plazas hay.
     queTraer:
-      "Auriculares, si quieres. No hace falta saber de música: solo curiosidad, ganas de escuchar y disposición para experimentar.",
+      "Nada. Si quieres, tus auriculares. No hace falta saber de música: solo curiosidad, ganas de escuchar y disposición para experimentar.",
     precios: { early: "16€ (early bird)", general: "19€", amigxs: "35€ (amigxs, 2 entradas)" },
     pageUrl: "https://fraccctal.com/encuentros/ver-de-oido",
   },
