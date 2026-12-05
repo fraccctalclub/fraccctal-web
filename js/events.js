@@ -59,7 +59,7 @@ const FRACCCTAL_EVENTS = [
     tag: ["movimiento", "conocimiento"],
     facilitators: "Sara Villar",
     description:
-      "Un taller de arteterapia para encontrar tu propia seguridad, reconocer tus apoyos y conectar con ellos a través del cuerpo, la pintura y la escritura.",
+      "Un taller de arteterapia para encontrar tu propia seguridad, reconocer tus apoyos y recursos propios y conectar con ellos a través del cuerpo, la pintura y la escritura.",
     ticketsUrl: "/encuentros/un-yo-seguro",
     lumaUrl: "",
     detailUrl: "/encuentros/un-yo-seguro",
