@@ -1468,3 +1468,33 @@ footer a:hover { opacity: 1; }
 /* Zona de socixs: tutorial del DFOS dentro de una ventana */
 .ventana--tutorial { margin: 16px 0 0; max-width: 680px; }
 .ventana--tutorial video { display: block; width: 100%; height: auto; background: #111; }
+
+/* ---------- Ficha: "Qué vamos a hacer", en claro antes de las entradas ---------- */
+.en-claro { margin-bottom: 40px; }
+.en-claro__pasos {
+  list-style: none;
+  counter-reset: paso;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.en-claro__pasos li {
+  counter-increment: paso;
+  position: relative;
+  padding-left: 48px;
+}
+.en-claro__pasos li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--rotulador);
+  font: 600 0.95rem/1 var(--sans);
+}
