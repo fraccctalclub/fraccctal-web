@@ -63,7 +63,7 @@ const EVENTS = {
   "ver-de-oido-2026-12": {
     title: "Ver de oído: reconocerse a través de la escucha",
     slug: "/encuentros/ver-de-oido",
-    roomCap: 25,
+    roomCap: 20, // Irina lo bajó de 25 a 20 el 9 dic 2026 (con 19 vendidas)
     // Preventa de socixs del 14 al 16 de noviembre; desde el 17, venta general.
     // Debe coincidir con MEMBERS_ONLY_UNTIL de encuentro-ver-de-oido.html.
     membersOnlyUntil: "2026-11-17T00:00:00+01:00",
