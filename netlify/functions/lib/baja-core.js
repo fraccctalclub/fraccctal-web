@@ -3,7 +3,8 @@
 //   1. Supabase: la fila pasa de "active" a "canceled" (pierde acceso y, si era
 //      fundadora, libera su plaza del cupo de 20).
 //   2. Brevo: sale de la lista "Socixs del club" y se le quita TIPO_SOCIA
-//      (el contacto no se borra).
+//      (el contacto no se borra). Si era fundadora, entra en la lista
+//      "Ex fundadorxs" (#16).
 //   3. Notion (base "Socias y compras"): se le quita la etiqueta Fundadora /
 //      Miembro de "Compras". La fila y el resto de su historial se conservan.
 //   4. Correo a la persona confirmando la baja, con la fecha en que puede volver
@@ -82,6 +83,19 @@ async function limpiarBrevo(email, BREVO_API_KEY) {
   if (!put.ok && put.status !== 404) throw new Error(`Brevo limpiar atributo: ${put.status}`);
 }
 
+// Lista de Brevo "Ex fundadorxs" (creada el 12 dic 2026).
+const BREVO_LIST_EX_FUNDADORXS = 16;
+
+async function anadirAExFundadorxs(email, BREVO_API_KEY) {
+  const res = await fetch(`https://api.brevo.com/v3/contacts/lists/${BREVO_LIST_EX_FUNDADORXS}/contacts/add`, {
+    method: "POST",
+    headers: { "api-key": BREVO_API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ emails: [email] }),
+  });
+  // 400 = ya estaba en la lista: tampoco es un fallo
+  if (!res.ok && res.status !== 400) throw new Error(`Brevo añadir a Ex fundadorxs: ${res.status}`);
+}
+
 async function limpiarNotion(email, tags, NOTION_TOKEN) {
   const data = await notionFetch(`/databases/${NOTION_DATABASE_ID}/query`, {
     NOTION_TOKEN,
@@ -155,6 +169,17 @@ async function procesarBaja(subscription, env) {
     } catch (err) {
       console.error("baja: Brevo falló", err.message);
       pasos.push(["Brevo (Socixs del club)", `FALLÓ: ${err.message}`]);
+    }
+
+    if (fila.tier === "Fundadora") {
+      try {
+        if (!BREVO_API_KEY) throw new Error("falta BREVO_API_KEY");
+        await anadirAExFundadorxs(fila.email, BREVO_API_KEY);
+        pasos.push(["Brevo (Ex fundadorxs)", "ok"]);
+      } catch (err) {
+        console.error("baja: Brevo Ex fundadorxs falló", err.message);
+        pasos.push(["Brevo (Ex fundadorxs)", `FALLÓ: ${err.message}`]);
+      }
     }
 
     try {
