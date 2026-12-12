@@ -22,7 +22,7 @@
 [functions."remind-founder-applications"]
   schedule = "@daily"
 
-# Aviso a fundadoras (11 €) y miembros (22 €): el 3 de enero empieza la cuota.
+# Aviso a fundadoras (11 €) y socixs (plan elegido): el 3 de enero empieza la cuota.
 # A las fundadoras se les avisa además de que, si se dan de baja, no pueden
 # volver a entrar como fundadoras. 08:00 UTC = 09:00 en
 # Madrid (invierno). La función solo envía en 2026.

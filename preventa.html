@@ -56,7 +56,7 @@
 
       <div id="hazte-miembrx" style="max-width:520px; margin:48px auto 0; background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px">
         <p class="eyebrow" style="margin-bottom:8px">¿Todavía no eres socix?</p>
-        <p style="margin:0 0 18px"><span id="hazte-miembrx-ventaja">Las socixs entran antes a la preventa de cada taller y forman parte de la comunidad.</span> La membresía está abierta<span id="hazte-miembrx-precio">: tienes un período de prueba de 20 días gratis y, después, cuesta 22 €/mes</span>.</p>
+        <p style="margin:0 0 18px"><span id="hazte-miembrx-ventaja">Las socixs entran antes a la preventa de cada taller y forman parte de la comunidad.</span> La membresía está abierta<span id="hazte-miembrx-precio">: tienes un período de prueba de 20 días gratis y, después, cuesta 15 €/mes, o menos con el plan semestral o anual</span>.</p>
         <a class="btn btn--primary" href="membresia.html">Hazte socix</a>
       </div>
     </div>
@@ -229,7 +229,7 @@
   // entonces, cada alta tiene 20 días de prueba gratis (trial de Stripe en
   // create-membership-session.js), que es el texto que viene en el HTML.
   if (Date.now() < Date.parse("2027-01-03T00:00:00+01:00")) {
-    document.getElementById("hazte-miembrx-precio").textContent = ": gratis hasta el 3 de enero de 2027 y, desde entonces, 22 €/mes";
+    document.getElementById("hazte-miembrx-precio").textContent = ": gratis hasta el 3 de enero de 2027 y, desde entonces, 15 €/mes, o menos con el plan semestral o anual";
   }
 
   // Entradas de quien ha entrado. El servidor saca el email de la sesión, no

@@ -1,7 +1,7 @@
 // Aviso de diciembre a las socias: el 3 de enero empieza la cuota.
 //  - Fundadoras: 11 €/mes (precio que no sube) y, si después se dan de baja, no pueden
 //    volver a entrar como fundadoras.
-//  - Miembros: 22 €/mes.
+//  - Socixs: la cuota del plan que eligieron (15 €/mes, 80 €/6 meses o 150 €/año).
 // Sale el 30 de diciembre de 2026 (ver [functions."founder-billing-notice"]
 // en netlify.toml).
 //
@@ -32,8 +32,8 @@ function avisoHtml(nombre) {
   return `
     <p>${saludo}</p>
     <p>Te escribimos, como te prometimos, para avisarte de que el 3 de enero empieza tu cuota de fundadora. Hasta hoy no has pagado nada, y no tienes que hacer nada para seguir: ese día se cobrarán 11 € a la tarjeta con la que te apuntaste, y después 11 € cada mes.</p>
-    <p>Esos 11 € no subirán más. Es la mitad de la cuota general (22 €), y se mantienen aunque el precio general cambie.</p>
-    <p>Hay una cosa que preferimos decirte claro desde ahora: ser fundadora es un lugar que no se puede volver a ocupar. El cupo está cerrado, así que si en algún momento te das de baja y más adelante quieres volver, entrarías como miembro general, a 22 € al mes, y no como fundadora. Tus 11 € se mantienen mientras no interrumpas tu membresía.</p>
+    <p>Esos 11 € no subirán más. Es el precio más bajo de la membresía, solo para fundadorxs, y se mantiene aunque el precio general cambie.</p>
+    <p>Hay una cosa que preferimos decirte claro desde ahora: ser fundadora es un lugar que no se puede volver a ocupar. El cupo está cerrado, así que si en algún momento te das de baja y más adelante quieres volver, entrarías como socix con la cuota general (hoy, 15 € al mes), y no como fundadora. Tus 11 € se mantienen mientras no interrumpas tu membresía.</p>
     <p>Y otra: a partir de enero, los encuentros y talleres de Fraccctal son solo para la comunidad. Solo pueden acceder las personas socias. Si te das de baja a partir de hoy, no podrás volver a darte de alta ni apuntarte a ningún encuentro o taller, ni siquiera a uno suelto, hasta que pasen dos meses desde que termine tu membresía.</p>
     <p>Ten en cuenta también que los talleres facilitados por profesionales se pagan aparte: la cuota te da acceso, y cada taller tiene su propia entrada, con su precio.</p>
     <p>Si prefieres no continuar, puedes darte de baja tú misma, sin dar explicaciones, desde <a href="${ESPACIO_SOCIXS_URL}">tu espacio de socixs</a> (entras con tu email y pulsas "Darme de baja").</p>
@@ -46,7 +46,7 @@ function avisoMiembroHtml(nombre) {
   const saludo = nombre ? `Hola, ${esc(nombre)}:` : "Hola:";
   return `
     <p>${saludo}</p>
-    <p>Te escribimos, como te contamos al apuntarte, para avisarte de que el 3 de enero empieza tu cuota de socix. Hasta hoy no has pagado nada, y no tienes que hacer nada para seguir: ese día se cobrarán 22 € a la tarjeta con la que te apuntaste, y después 22 € cada mes.</p>
+    <p>Te escribimos, como te contamos al apuntarte, para avisarte de que el 3 de enero empieza tu cuota de socix. Hasta hoy no has pagado nada, y no tienes que hacer nada para seguir: ese día se cobrará a la tarjeta con la que te apuntaste la cuota del plan que elegiste (15 € al mes, 80 € por seis meses o 150 € al año), y después se renovará sola.</p>
     <p>Con tu membresía tienes acceso a los encuentros y talleres de Fraccctal, al club de lectura y al walking club, descuentos con nuestra red de terapeutas y talleristas, y tu lugar en la comunidad online.</p>
     <p>Una cosa que preferimos decirte claro: a partir de enero, los encuentros y talleres de Fraccctal son solo para la comunidad. Solo pueden acceder lxs socixs. Si te das de baja a partir de hoy, no podrás volver a darte de alta ni apuntarte a ningún encuentro o taller, ni siquiera a uno suelto, hasta que pasen dos meses desde que termine tu membresía.</p>
     <p>Ten en cuenta también que los talleres facilitados por profesionales se pagan aparte: la cuota te da acceso, y cada taller tiene su propia entrada, con su precio.</p>

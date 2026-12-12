@@ -1498,3 +1498,26 @@ footer a:hover { opacity: 1; }
   background: var(--rotulador);
   font: 600 0.95rem/1 var(--sans);
 }
+
+/* Selector de plan de socix (membresia.html) */
+.planes { border: 0; padding: 0; margin: 8px 0 20px; display: grid; gap: 10px; }
+.planes legend { font-family: var(--sans); font-weight: 600; margin-bottom: 10px; padding: 0; }
+.form-full .plan, .plan {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 14px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  cursor: pointer;
+  background: transparent;
+}
+.plan input { margin: 0; accent-color: var(--ink); align-self: center; }
+.form-full .plan .plan__nombre, .plan__nombre { font-family: var(--sans); font-weight: 600; }
+.plan__precio { font-family: var(--serif); font-size: 1.3rem; white-space: nowrap; }
+.plan__precio small { font-family: var(--sans); font-size: 0.8rem; }
+.plan__detalle { grid-column: 2 / 4; font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft); }
+.plan:has(input:checked) { background: var(--ink); color: var(--bg); }
+.plan:has(input:checked) .plan__detalle { color: inherit; opacity: 0.8; }
+.plan:has(input:checked) input { accent-color: var(--rotulador); }

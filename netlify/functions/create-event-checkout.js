@@ -28,6 +28,7 @@
 // Variables de entorno necesarias:
 //   STRIPE_SECRET_KEY, STRIPE_FOUNDER_PRICE_ID, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
+const { planSocix } = require("./lib/planes-socix");
 const { getEvent, DEFAULT_EVENT_ID, tiersReady } = require("./lib/events");
 const { avisoInterno, paresSolicitud } = require("./lib/notify-internal");
 const { bloqueoPorBaja, respuestaBloqueo, fueFundadoraYSeDioDeBaja, RESPUESTA_FUNDADORA_BAJA, COMUNIDAD_CERRADA_DESDE } = require("./lib/baja-rules");
@@ -36,7 +37,7 @@ const FOUNDER_CAP = 20; // global: no depende del encuentro
 
 // Debe coincidir con LEGAL.CONDICIONES_VERSION en js/legal-config.js y con
 // la misma constante en create-checkout-session.js.
-const CONDICIONES_VERSION = "2026-10-v2";
+const CONDICIONES_VERSION = "2026-12-v3";
 
 // 3 de enero de 2027, 00:00 hora de Madrid (CET = UTC+1 en enero) = 2027-01-02T23:00:00Z.
 // Debe coincidir con create-checkout-session.js.
@@ -73,7 +74,7 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: JSON.stringify({ error: "Método no permitido" }) };
   }
 
-  const { STRIPE_SECRET_KEY, STRIPE_FOUNDER_PRICE_ID, STRIPE_MEMBER_PRICE_ID, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } =
+  const { STRIPE_SECRET_KEY, STRIPE_FOUNDER_PRICE_ID, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } =
     process.env;
 
   let body;
@@ -331,7 +332,7 @@ exports.handler = async (event) => {
     params.set("customer_email", email);
   } else if (hacerseMiembro) {
     params.set("mode", "subscription");
-    params.set("line_items[1][price]", STRIPE_MEMBER_PRICE_ID);
+    params.set("line_items[1][price]", planSocix("mensual").priceId); // entrada + socix: siempre plan mensual
     params.set("line_items[1][quantity]", "1");
     params.set("subscription_data[trial_end]", String(TRIAL_END_TIMESTAMP));
     params.set("metadata[tier]", "event_member");

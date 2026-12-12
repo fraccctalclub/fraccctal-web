@@ -13,6 +13,7 @@
 // Variables de entorno necesarias:
 //   STRIPE_WEBHOOK_SECRET, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY
 
+const { planSocix } = require("./lib/planes-socix");
 const crypto = require("crypto");
 const { sendEmail } = require("./lib/send-email");
 const { hayPruebaDe20Dias } = require("./lib/periodo-prueba");
@@ -48,7 +49,7 @@ const CARTA_FUNDADORAS = `
 
 // Carta de bienvenida para la membresía general (no fundadora). Misma
 // estructura que la de fundadoras; el saludo lo arma sendWelcomeEmail.
-function cartaMiembros() {
+function cartaMiembros(plan = planSocix()) {
   const prueba = hayPruebaDe20Dias();
   return `
   <p>Bienvenida a Fraccctal. Somos Irina y Nat, y estamos felices de que estés aquí: acabas de convertirte en socix del club, y para nosotras eso significa muchísimo.</p>
@@ -59,8 +60,8 @@ function cartaMiembros() {
   <p>Hasta hace nada Fraccctal éramos dos personas hablando de lo que echábamos en falta en Madrid: un sitio al que ir sin tener que llegar con respuestas. Sin gurú, sin promesas de transformación, sin networking disfrazado de otra cosa. Lo que hay hoy: los encuentros, la gente, esta lista; existe porque unas cuantas dijeron que sí cuando todavía no había nada que enseñar, y ahora tú también has dicho que sí.</p>
   <p>Ser socix significa esto.</p>
   <p>${prueba
-    ? "Lo primero: tienes 20 días de prueba gratis, y cuando terminan tu cuota es de 22 € al mes. Te lo contamos desde el principio porque no queremos que te llegue ninguna sorpresa."
-    : "Lo primero: hasta el 3 de enero de 2027 no pagas nada, y desde entonces tu cuota es de 22 € al mes. Te lo contamos ahora, con antelación, porque no queremos que en enero te llegue ninguna sorpresa."}</p>
+    ? "Lo primero: tienes 20 días de prueba gratis, y cuando terminan tu cuota es de ${plan.cuota}. Te lo contamos desde el principio porque no queremos que te llegue ninguna sorpresa."
+    : "Lo primero: hasta el 3 de enero de 2027 no pagas nada, y desde entonces tu cuota es de ${plan.cuota}. Te lo contamos ahora, con antelación, porque no queremos que en enero te llegue ninguna sorpresa."}</p>
   <p>Lo segundo: tienes acceso a los encuentros y talleres de Fraccctal, y al club de lectura y al walking club. ${prueba ? "Los encuentros y talleres son solo para la comunidad: no los abrimos fuera de ella" : "Desde enero los encuentros y talleres son solo para la comunidad: ya no los abrimos fuera de ella"}, y solo pueden acceder lxs socixs. Los talleres facilitados por profesionales se pagan aparte: la cuota te da acceso, y cada taller tiene su propia entrada.</p>
   <p>Lo tercero: en DFOS, nuestro espacio de encuentro online, la conversación sigue cada día entre encuentro y encuentro. Es la forma más fácil de conocer a la gente y de proponer lo que te apetezca.</p>
   <p>Lo cuarto: tienes un 15% de descuento en tu primera sesión con nuestra terapeuta de cabecera, Yaneli García Ríos (puedes reservar escribiendo a yaneli.psicoterapia@gmail.com), y descuentos con el resto de nuestra red de terapeutas y talleristas.</p>
@@ -188,13 +189,13 @@ async function getApplication(email, table, SUPABASE_URL, SUPABASE_SERVICE_ROLE_
   }
 }
 
-async function sendWelcomeEmail(email, application, RESEND_API_KEY, tier) {
+async function sendWelcomeEmail(email, application, RESEND_API_KEY, tier, plan = planSocix()) {
   if (!RESEND_API_KEY) return;
 
   const nombre = application?.nombre || "";
   const saludo = nombre ? `Hola, ${nombre}:` : "Hola:";
   const esFundadora = tier !== "member";
-  const carta = esFundadora ? CARTA_FUNDADORAS : cartaMiembros();
+  const carta = esFundadora ? CARTA_FUNDADORAS : cartaMiembros(plan);
 
   const html = `
     <p>${saludo}</p>
@@ -209,13 +210,13 @@ async function sendWelcomeEmail(email, application, RESEND_API_KEY, tier) {
   });
 }
 
-async function sendInternalNotification(email, application, RESEND_API_KEY, tier) {
+async function sendInternalNotification(email, application, RESEND_API_KEY, tier, plan = planSocix()) {
   if (!RESEND_API_KEY) return;
 
   const a = application || {};
   const etiqueta = tier === "member" ? "Nueva miembro" : "Nueva fundadora";
   const categoria = tier === "member"
-    ? (hayPruebaDe20Dias() ? "Miembro (20 días de prueba, después 22 €/mes)" : "Miembro (22 €/mes desde el 3 de enero de 2027)")
+    ? (hayPruebaDe20Dias() ? `Socix · plan ${plan.nombre.toLowerCase()} (20 días de prueba, después ${plan.cuota})` : `Socix · plan ${plan.nombre.toLowerCase()} (${plan.cuota} desde el 3 de enero de 2027)`)
     : "Fundadora (11 €/mes desde el 3 de enero de 2027)";
   const html = `
     <p>${etiqueta}: <strong>${a.nombre || ""} ${a.apellido || ""}</strong></p>
@@ -503,8 +504,9 @@ async function handleMembershipAccount(session, email, tier, { SUPABASE_URL, SUP
   });
 
   const application = await getApplication(email, applicationTable, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-  await sendWelcomeEmail(email, application, RESEND_API_KEY, tier);
-  await sendInternalNotification(email, application, RESEND_API_KEY, tier);
+  const plan = planSocix(session.metadata?.plan);
+  await sendWelcomeEmail(email, application, RESEND_API_KEY, tier, plan);
+  await sendInternalNotification(email, application, RESEND_API_KEY, tier, plan);
 }
 
 exports.handler = async (event) => {

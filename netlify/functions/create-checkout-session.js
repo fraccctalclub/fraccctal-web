@@ -14,7 +14,7 @@ const FOUNDER_CAP = 20;
 // Versión del texto de condiciones.html que se le pide aceptar a cada
 // fundadora. Debe coincidir con LEGAL.CONDICIONES_VERSION en
 // js/legal-config.js — subirla ahí cuando cambie el contenido legal.
-const CONDICIONES_VERSION = "2026-10-v2";
+const CONDICIONES_VERSION = "2026-12-v3";
 
 // 3 de enero de 2027, 00:00 hora de Madrid (CET = UTC+1 en enero) = 2027-01-02T23:00:00Z
 const TRIAL_END_TIMESTAMP = Math.floor(Date.parse("2027-01-02T23:00:00Z") / 1000);

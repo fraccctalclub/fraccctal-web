@@ -1,15 +1,17 @@
 // Guarda la aplicación de la miembro general y crea una Stripe Checkout
-// Session de suscripción (22€/mes). Hasta el 3 de enero de 2027, gratis
+// Session de suscripción con el plan elegido (mensual 15 €, semestral 80 € o
+// anual 150 €; ver lib/planes-socix.js). Hasta el 3 de enero de 2027, gratis
 // hasta esa fecha —igual que la fundadora, mismo trial_end fijo—, para que
 // cualquiera que se asocie ahora no pague nada hasta entonces. Pasada esa
 // fecha (cuando ya no tiene sentido "gratis hasta enero"), vuelve a un
 // período de prueba normal de 20 días.
 //
 // Variables de entorno necesarias:
-//   STRIPE_SECRET_KEY, STRIPE_MEMBER_PRICE_ID, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+//   STRIPE_SECRET_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 
 const { avisoInterno, paresSolicitud } = require("./lib/notify-internal");
 const { bloqueoPorBaja, respuestaBloqueo } = require("./lib/baja-rules");
+const { planSocix } = require("./lib/planes-socix");
 
 // 3 de enero de 2027, 00:00 hora de Madrid (CET = UTC+1 en enero) = 2027-01-02T23:00:00Z.
 // Mismo timestamp que usa create-checkout-session.js para las fundadoras.
@@ -19,7 +21,7 @@ const TRIAL_DAYS = 20;
 // Versión del texto de condiciones.html que se le pide aceptar a cada
 // miembro. Debe coincidir con LEGAL.CONDICIONES_VERSION en
 // js/legal-config.js — subirla ahí cuando cambie el contenido legal.
-const CONDICIONES_VERSION = "2026-10-v2";
+const CONDICIONES_VERSION = "2026-12-v3";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const REQUIRED_TEXT_FIELDS = [
@@ -37,8 +39,7 @@ exports.handler = async (event) => {
     return { statusCode: 405, body: JSON.stringify({ error: "Método no permitido" }) };
   }
 
-  const { STRIPE_SECRET_KEY, STRIPE_MEMBER_PRICE_ID, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } =
-    process.env;
+  const { STRIPE_SECRET_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = process.env;
 
   let body;
   try {
@@ -52,6 +53,7 @@ exports.handler = async (event) => {
   // Siempre en minúsculas y sin espacios: el correo no distingue mayúsculas, y
   // las comprobaciones de socia comparan el texto exacto.
   const email = (emailEscrito || "").trim().toLowerCase();
+  const plan = planSocix(body.plan);
 
   if (!email || !EMAIL_RE.test(email)) {
     return { statusCode: 400, body: JSON.stringify({ error: "Email inválido" }) };
@@ -104,7 +106,7 @@ exports.handler = async (event) => {
     kind: "aviso_interno_solicitud_miembro",
     subject: `Solicitud de miembro (aún sin pagar): ${body.nombre || email}`,
     intro: "Alguien ha empezado el alta como miembro general. Si no completa el pago, mañana recibe el recordatorio automático.",
-    pares: paresSolicitud(body, email),
+    pares: [...paresSolicitud(body, email), ["Plan", `${plan.nombre} (${plan.cuota})`]],
   });
 
   // Crear la Checkout Session en Stripe (API REST directa, sin el SDK de Stripe).
@@ -112,9 +114,11 @@ exports.handler = async (event) => {
   const params = new URLSearchParams({
     mode: "subscription",
     customer_email: email,
-    "line_items[0][price]": STRIPE_MEMBER_PRICE_ID,
+    "line_items[0][price]": plan.priceId,
     "line_items[0][quantity]": "1",
     "metadata[tier]": "member",
+    "metadata[plan]": plan.clave,
+    "subscription_data[metadata][plan]": plan.clave,
     success_url: `${origin}/.netlify/functions/member-auto-login?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/membresia.html?miembro=cancelado`,
   });
