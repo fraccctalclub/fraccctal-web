@@ -53,7 +53,7 @@ const FRACCCTAL_EVENTS = [
     flyer: "",
     flyerThumb: "",
     city: "Madrid",
-    price: "",
+    price: "Early bird 18€ · General 22€",
     founderPrice: "",
     founderTicketsUrl: "/encuentros/un-yo-seguro",
     tag: ["movimiento", "conocimiento"],
@@ -64,7 +64,10 @@ const FRACCCTAL_EVENTS = [
     lumaUrl: "",
     detailUrl: "/encuentros/un-yo-seguro",
     // startsAt / endsAt: añadir cuando se confirme el horario.
-    offers: [],
+    offers: [
+      { tier: "early", name: "Early bird", price: 18 },
+      { tier: "general", name: "General", price: 22 },
+    ],
     status: "proximamente",
     oculto: true,
   },
