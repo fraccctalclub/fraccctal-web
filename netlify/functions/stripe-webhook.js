@@ -142,6 +142,24 @@ const EVENT_EMAIL_CONTENT = {
     precios: { early: "16€ (early bird)", general: "19€", amigxs: "35€ (amigxs, 2 entradas)" },
     pageUrl: "https://fraccctal.com/encuentros/ver-de-oido",
   },
+  "un-yo-seguro-2027-01": {
+    title: "Un yo seguro: exploración creativa para el buen vivir",
+    shortTitle: "Un yo seguro",
+    facilitators: "Sara Villar",
+    typeLabel: "Taller de arteterapia",
+    dateTimeLabel: "Sábado 30 de enero de 2027, de 11:00 a 14:00 h",
+    dayLabel: "30",
+    venueLabel: "Espacio Kucúa · Madrid (Calle de la Arquitectura, 11, 28005 Madrid)",
+    // Sin capacityWord a propósito: este taller no dice cuántas plazas hay.
+    queTraer:
+      "Ropa cómoda para moverte. Los materiales los ponemos nosotras. No hace falta experiencia con el arte ni con el movimiento: solo ganas de explorar y de crear.",
+    precios: { early: "18€ (early bird)", general: "22€" },
+    apoyoTexto:
+      "Has marcado que necesitas algún apoyo para participar. Gracias por decírnoslo: te escribimos antes del taller para prepararlo contigo.",
+    pageUrl: "https://fraccctal.com/encuentros/un-yo-seguro",
+    // Canal del taller en DFOS (creado el 15 dic 2026).
+    dfosCanal: "https://app.dfos.com/spaces/space_v9e2nkahrdck3d83vazcft/topics/topic_fh34va27rh8h696cz634z9",
+  },
 };
 
 function verifyStripeSignature(rawBody, signatureHeader, secret) {
@@ -169,6 +187,20 @@ function verifyStripeSignature(rawBody, signatureHeader, secret) {
   // Rechazar eventos de más de 5 minutos, evita ataques de repetición.
   const age = Math.abs(Date.now() / 1000 - Number(timestamp));
   return age <= 300;
+}
+
+// ¿Ya es socix (fundadorx o miembrx activx)? Si falla la consulta, devuelve false.
+async function esSocixActiva(email, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) {
+  try {
+    const consultas = ["founders", "members"].map((tabla) =>
+      fetch(`${SUPABASE_URL}/rest/v1/${tabla}?select=id&status=eq.active&email=eq.${encodeURIComponent(email)}`, {
+        headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
+      }).then((r) => (r.ok ? r.json() : []))
+    );
+    return (await Promise.all(consultas)).some((filas) => filas.length > 0);
+  } catch {
+    return false;
+  }
 }
 
 async function getApplication(email, table, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) {
@@ -374,7 +406,9 @@ async function handleEventTicket(session, email, { SUPABASE_URL, SUPABASE_SERVIC
   const esCombo = session.metadata?.tier === "event_founder" || session.metadata?.tier === "event_member";
   // Desde el 3 de enero de 2027 solo compran entrada las socixs: no se les
   // ofrece la membresía que ya tienen.
-  const bloqueMembresia = esCombo || hayPruebaDe20Dias()
+  // Tampoco a quien ya es socix (en la preventa de socixs, todxs lo son).
+  const yaEsSocix = !esCombo && !hayPruebaDe20Dias() && (await esSocixActiva(email, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY));
+  const bloqueMembresia = esCombo || hayPruebaDe20Dias() || yaEsSocix
     ? ""
     : `
     <p><strong>¿Y si te haces socix?</strong></p>
@@ -400,11 +434,12 @@ async function handleEventTicket(session, email, { SUPABASE_URL, SUPABASE_SERVIC
     <p>${contenido.queTraer}</p>
     ${contenido.avisosAlergias ? `<p><strong>Alergias e intolerancias</strong></p>${contenido.avisosAlergias.map((t) => `<p>${t}</p>`).join("")}${sinLactosa ? `<p>Has marcado que ${esAmigxs ? "alguien del pack es" : "eres"} intolerante a la lactosa: prepararemos una alternativa.</p>` : ""}${esAmigxs ? "<p>Con el pack amigxs has indicado una sola respuesta en el pago: si tu amigx tiene alguna alergia o intolerancia, avísanos también.</p>" : ""}` : ""}
 
-    ${necesitaApoyo ? "<p><strong>Tu participación</strong></p><p>Has marcado que tienes alguna dificultad auditiva o necesitas algún apoyo para participar. Gracias por decírnoslo: te escribimos antes del taller para prepararlo contigo.</p>" : ""}
+    ${necesitaApoyo ? `<p><strong>Tu participación</strong></p><p>${contenido.apoyoTexto || "Has marcado que tienes alguna dificultad auditiva o necesitas algún apoyo para participar. Gracias por decírnoslo: te escribimos antes del taller para prepararlo contigo."}</p>` : ""}
 
     <p><strong>Súmate a nuestra comunidad digital</strong></p>
     <p>Todo lo que tiene que ver con tu entrada pasa por ahí, no por email: actualizaciones del encuentro, y la posibilidad de conocer al resto de asistentes antes del taller si te apetece. Llegar con algunas caras ya vistas cambia bastante la experiencia. Es también el lugar donde seguimos encontrándonos y compartiendo reflexiones después de cada taller, y donde vas a tener acceso anticipado a los próximos encuentros, antes de que se abran al público.</p>
     <p><strong><a href="${DFOS_LINK}">Súmate al DFOS</a></strong>, el espacio digital de encuentro de la comunidad donde estamos todxs conectadxs (toma dos minutos), y <strong><a href="${WHATSAPP_LINK}">al canal de difusión de WhatsApp</a></strong>, donde avisamos las novedades.</p>
+    ${contenido.dfosCanal ? `<p>${contenido.shortTitle} ya tiene su canal en DFOS: <strong><a href="${contenido.dfosCanal}">entra al canal del taller →</a></strong></p>` : ""}
     ${bloqueMembresia}
     <p><strong>Si necesitas cancelar</strong></p>
     <p>Las entradas no tienen devolución. Si no puedes venir, escríbenos a fraccctal.contact@gmail.com y vemos cómo resolverlo entre todxs.</p>
