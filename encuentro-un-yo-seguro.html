@@ -42,8 +42,8 @@
   "performer": { "@type": "Person", "name": "Sara Villar Palenzuela" },
   "organizer": { "@type": "Organization", "name": "Fraccctal", "url": "https://fraccctal.com/" },
   "offers": [
-    { "@type": "Offer", "name": "Early bird", "price": "18", "priceCurrency": "EUR", "url": "https://fraccctal.com/encuentros/un-yo-seguro", "availability": "https://schema.org/InStock" },
-    { "@type": "Offer", "name": "General", "price": "22", "priceCurrency": "EUR", "url": "https://fraccctal.com/encuentros/un-yo-seguro", "availability": "https://schema.org/InStock" }
+    { "@type": "Offer", "name": "Early bird", "price": "18", "priceCurrency": "EUR", "url": "https://fraccctal.com/encuentros/un-yo-seguro", "availability": "https://schema.org/InStock", "validFrom": "2026-12-22T00:00:00+01:00" },
+    { "@type": "Offer", "name": "General", "price": "22", "priceCurrency": "EUR", "url": "https://fraccctal.com/encuentros/un-yo-seguro", "availability": "https://schema.org/InStock", "validFrom": "2026-12-22T00:00:00+01:00" }
   ]
 }
 </script>
@@ -96,11 +96,11 @@
 
     <div id="compra" style="scroll-margin-top:90px"></div>
 
-    <!-- Desde enero de 2027 los talleres son solo para la comunidad: siempre se
-         verifica el email antes de enseñar las entradas. -->
+    <!-- Preventa de socixs hasta el 21 de dic; del 22 al 31 de dic se venden sin
+         verificar el email; desde el 1 de enero, otra vez solo socixs. Lo decide el script. -->
     <div id="acceso-gate" hidden style="background:var(--bg-alt); border:1px solid var(--line); border-radius:18px; padding:28px 30px; margin-bottom:48px">
-      <p class="eyebrow" style="margin-bottom:16px">Solo para la comunidad</p>
-      <p style="margin-top:0">Los talleres de Fraccctal son para lxs socixs de la comunidad. Escribe el email con el que te hiciste socix y te enseñamos las entradas.</p>
+      <p class="eyebrow" style="margin-bottom:16px" id="acceso-eyebrow">Solo para la comunidad</p>
+      <p style="margin-top:0" id="acceso-texto">Los talleres de Fraccctal son para lxs socixs de la comunidad. Escribe el email con el que te hiciste socix y te enseñamos las entradas.</p>
       <p data-precio-wrap hidden style="margin:14px 0 0" id="gate-precios"></p>
       <form id="acceso-form" class="form-inline" style="margin-top:16px">
         <input type="email" id="acceso-email" placeholder="tu@email.com" required autocomplete="email">
@@ -180,7 +180,7 @@
     <p>En la práctica, significa pasar de un lenguaje a otro (del movimiento a la pintura, de la pintura a la palabra) y, al final, poner palabras a lo vivido.</p>
 
     <h2 style="margin-top:56px">Y después, seguimos en DFOS</h2>
-    <p>DFOS es el lugar digital de nuestra comunidad: donde nos seguimos encontrando y compartiendo reflexiones después de cada encuentro, y donde vas a poder conocer al resto de asistentes de este taller. Como socix, ya tienes acceso.</p>
+    <p>DFOS es el lugar digital de nuestra comunidad: donde nos seguimos encontrando y compartiendo reflexiones después de cada encuentro, y donde vas a poder conocer al resto de asistentes de este taller. Si eres socix, ya tienes acceso.</p>
 
     <h2 style="margin-top:56px">Quién facilita</h2>
     <div id="colab-media" style="margin:4px 0 24px">
@@ -200,7 +200,7 @@
       <li data-precio-wrap hidden><strong>Entrada:</strong> early bird <span data-precio="early"></span>&nbsp;€ · general <span data-precio="general"></span>&nbsp;€</li>
       <li><strong>Materiales:</strong> incluidos.</li>
       <li><strong>Qué traer:</strong> ropa cómoda para moverte.</li>
-      <li><strong>Para quién:</strong> personas que quieren entender en qué se sostienen, sin saber nada de arte ni de terapia. Es solo para socixs de Fraccctal.</li>
+      <li><strong>Para quién:</strong> personas que quieren entender en qué se sostienen, sin saber nada de arte ni de terapia. Del 22 al 31 de diciembre las entradas están abiertas a todo el mundo; el resto del tiempo son solo para socixs de Fraccctal.</li>
     </ul>
 
     <h2 style="margin-top:56px">Lo que no es este taller</h2>
@@ -267,6 +267,17 @@
   }
   // Terminado el taller la página se queda como ficha: sin entradas ni gate.
   const ENDED = new Date() >= new Date("2027-01-31T00:00:00+01:00");
+
+  // Preventa de socixs hasta el 21 de dic; del 22 al 31 de dic, abierto a todo el mundo;
+  // desde el 1 de enero, solo socixs. Debe coincidir con netlify/functions/lib/events.js.
+  const PREVENTA_HASTA = Date.parse("2026-12-22T00:00:00+01:00");
+  const ABIERTO_HASTA = Date.parse("2027-01-01T00:00:00+01:00");
+  const ENTRADAS_ABIERTAS = Date.now() >= PREVENTA_HASTA && Date.now() < ABIERTO_HASTA;
+  if (Date.now() < PREVENTA_HASTA) {
+    document.getElementById("acceso-eyebrow").textContent = "Preventa exclusiva para socixs";
+    document.getElementById("acceso-texto").textContent =
+      "Hasta el 21 de diciembre, las entradas son solo para socixs. Del 22 al 31 de diciembre se abren a todo el mundo. Escribe el email con el que te hiciste socix y te enseñamos las entradas.";
+  }
 
   // Hasta el 3 de enero de 2027 la membresía es gratis; desde entonces, 20 días de prueba.
   if (Date.now() >= Date.parse("2027-01-03T00:00:00+01:00")) {
@@ -356,10 +367,17 @@
       mensaje.textContent = "¡Listo! Tu entrada quedó confirmada — revisa tu email.";
     } else {
       mensaje.className = "form-message form-message--error";
-      mensaje.textContent = "El pago no se completó. Vuelve a escribir tu email arriba para intentarlo otra vez.";
-      accesoGate.hidden = false;
-      ticketsBox.hidden = true;
+      if (ENTRADAS_ABIERTAS) {
+        mensaje.textContent = "El pago no se completó. Puedes intentarlo otra vez.";
+      } else {
+        mensaje.textContent = "El pago no se completó. Vuelve a escribir tu email arriba para intentarlo otra vez.";
+        accesoGate.hidden = false;
+        ticketsBox.hidden = true;
+      }
     }
+    cargarDisponibilidad();
+  } else if (ENTRADAS_ABIERTAS) {
+    ticketsBox.hidden = false;
     cargarDisponibilidad();
   } else {
     accesoGate.hidden = false;

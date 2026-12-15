@@ -65,6 +65,7 @@ const FRACCCTAL_EVENTS = [
     detailUrl: "/encuentros/un-yo-seguro",
     startsAt: "2027-01-30T11:00:00+01:00",
     endsAt: "2027-01-30T14:00:00+01:00",
+    publicSaleFrom: "2026-12-22T00:00:00+01:00", // preventa de socixs del 15 al 21 de dic; abierto hasta el 31
     offers: [
       { tier: "early", name: "Early bird", price: 18 },
       { tier: "general", name: "General", price: 22 },

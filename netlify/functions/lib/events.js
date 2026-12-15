@@ -86,9 +86,11 @@ const EVENTS = {
     title: "Un yo seguro: exploración creativa para el buen vivir",
     slug: "/encuentros/un-yo-seguro",
     roomCap: 15, // aforo de 15 (Irina, 12 dic 2026; antes 18)
-    // Solo para la comunidad: la preventa de socixs dura hasta el final del taller,
-    // así se pide membresía también si se vende antes del 3 de enero de 2027.
-    membersOnlyUntil: "2027-01-31T00:00:00+01:00",
+    // Preventa de socixs del 15 al 21 de dic 2026; del 22 al 31 de dic, abierto a
+    // todo el mundo; desde el 1 de enero, otra vez solo socixs (Irina, 15 dic 2026).
+    // Debe coincidir con PREVENTA_HASTA y ABIERTO_HASTA de encuentro-un-yo-seguro.html.
+    membersOnlyUntil: "2026-12-22T00:00:00+01:00",
+    publicSaleUntil: "2027-01-01T00:00:00+01:00",
     endsAt: "2027-01-31T00:00:00+01:00",
     tiers: {
       // Producto de Stripe prod_VnThMftZwu3nzZ (12 dic 2026).

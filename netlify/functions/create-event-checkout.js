@@ -110,12 +110,17 @@ exports.handler = async (event) => {
   }
 
   const membersOnlyUntil = new Date(eventConfig.membersOnlyUntil);
+  // Fin de la venta abierta: publicSaleUntil del encuentro si lo tiene y es antes;
+  // si no, el cierre general de la comunidad (3 de enero de 2027).
+  const publicSaleUntil = eventConfig.publicSaleUntil ? new Date(eventConfig.publicSaleUntil) : null;
+  const cierreVentaAbierta =
+    publicSaleUntil && publicSaleUntil < COMUNIDAD_CERRADA_DESDE ? publicSaleUntil : COMUNIDAD_CERRADA_DESDE;
 
   // Preventa de socias del propio encuentro, o comunidad cerrada (desde el 3 de
   // enero de 2027 los encuentros son solo para socias).
   const ahora = new Date();
   let email = null;
-  if (ahora < membersOnlyUntil || ahora >= COMUNIDAD_CERRADA_DESDE) {
+  if (ahora < membersOnlyUntil || ahora >= cierreVentaAbierta) {
     email = (body.email || "").trim().toLowerCase();
     if (!email || !EMAIL_RE.test(email)) {
       return { statusCode: 400, body: JSON.stringify({ error: "Email inválido" }) };
