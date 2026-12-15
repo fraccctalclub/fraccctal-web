@@ -32,6 +32,11 @@ const WAITLIST_EVENTS = {
     titulo: "Ver de oído",
     fecha: "jueves 17 de diciembre",
   },
+  "un-yo-seguro-2027-01": {
+    brevoList: null, // sin lista en Brevo todavía: se guarda solo en Supabase
+    titulo: "Un yo seguro",
+    fecha: "sábado 30 de enero",
+  },
 };
 
 function escapeHtml(s) {

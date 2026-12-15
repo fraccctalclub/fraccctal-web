@@ -43,15 +43,15 @@
 
 const FRACCCTAL_EVENTS = [
   {
-    // BORRADOR: oculto hasta tener precio, horario, lugar y flyer.
     id: "un-yo-seguro-2027-01",
     title: "Un yo seguro: exploración creativa para el buen vivir",
     dateLabel: "30",
     dateMonth: "ENE",
     dateSort: "2027-01-30",
-    venue: "",
-    flyer: "",
-    flyerThumb: "",
+    venue: "Espacio Kucúa",
+    address: "Calle de la Arquitectura, 11, 28005 Madrid",
+    flyer: "/assets/img/flyer-un-yo-seguro.webp",
+    flyerThumb: "/assets/img/flyer-un-yo-seguro-thumb.webp",
     city: "Madrid",
     price: "Early bird 18€ · General 22€",
     founderPrice: "",
@@ -63,13 +63,13 @@ const FRACCCTAL_EVENTS = [
     ticketsUrl: "/encuentros/un-yo-seguro",
     lumaUrl: "",
     detailUrl: "/encuentros/un-yo-seguro",
-    // startsAt / endsAt: añadir cuando se confirme el horario.
+    startsAt: "2027-01-30T11:00:00+01:00",
+    endsAt: "2027-01-30T14:00:00+01:00",
     offers: [
       { tier: "early", name: "Early bird", price: 18 },
       { tier: "general", name: "General", price: 22 },
     ],
-    status: "proximamente",
-    oculto: true,
+    status: "abierto",
   },
   {
     id: "lo-que-el-hambre-sabe-2026-11",
