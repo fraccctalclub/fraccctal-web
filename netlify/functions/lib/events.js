@@ -63,7 +63,7 @@ const EVENTS = {
   "ver-de-oido-2026-12": {
     title: "Ver de oído: reconocerse a través de la escucha",
     slug: "/encuentros/ver-de-oido",
-    roomCap: 22, // 25 → 20 el 9 dic 2026; +1 ese mismo día para Denise (lista de espera); +1 el 15 dic 2026
+    roomCap: 21, // 25 → 20 el 9 dic 2026; +1 ese mismo día para Denise (lista de espera); +1 el 15 dic 2026; −1 el 16 dic 2026 (se cierra la plaza de Julieta, que canceló)
     // Preventa de socixs del 14 al 16 de noviembre; desde el 17, venta general.
     // Debe coincidir con MEMBERS_ONLY_UNTIL de encuentro-ver-de-oido.html.
     membersOnlyUntil: "2026-11-17T00:00:00+01:00",
